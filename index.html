@@ -215,7 +215,7 @@ footer{padding-top:30px;padding-bottom:30px;display:flex;justify-content:space-b
    img·thumb: null 이면 표시하지 않거나 '이미지 대기' 자리표시. 경로를 넣으면 실제 이미지로 바뀐다.
    photos: 사진 자리(슬롯). src에 경로를 넣으면 사진이 뜬다.
    SHOW_PHOTO_SLOTS가 true면 아직 사진이 없는 자리도 '사진 대기'로 보이고, false면 사진 있는 자리만 보인다(공개 전 false). */
-const SHOW_PHOTO_SLOTS=true;
+const SHOW_PHOTO_SLOTS=false;
 /* About 정보: 이전 포트폴리오(RULEBOOK 덱) Profile 장에서 가져옴. 기간·명칭은 사용자 확인 필요 */
 const PROFILE={name:'이채민',title:'Visual Designer',email:'2chae.works@gmail.com',insta:'min.2chae',
   education:[['계원예술대학교 시각디자인과','2027.08 졸업 예정']],
@@ -299,14 +299,16 @@ const PROJECTS=[{
     {name:'개인 명함',kind:'네 가지 버전',cols:2,show:4,imgs:['img/card/white-2.webp','img/card/pink-2.webp','img/card/mint-2.webp','img/card/black-2.webp','img/card/white-1.webp','img/card/pink-1.webp','img/card/mint-1.webp','img/card/black-1.webp'],ratio:'85/55',text:'기본, 초록, 핑크, 검정. 85 × 55mm, 스노우지 300g.'}],
   /* 전시·실물 사진 자리. span = 12단 중 차지하는 칸, ratio = 사진 비율(받은 사진에 맞춰 바꿔도 됨) */
   photos:[
-    {label:'전시 전체',span:12,ratio:'16/9',src:null,alt:''},
-    {label:'네 권 함께',span:8,ratio:'3/2',src:null,alt:''},
-    {label:'벽 그래픽 쭉쭉 설치',span:4,ratio:'4/5',src:null,alt:''},
-    {label:'소소 펼침면',span:4,ratio:'4/5',src:null,alt:''},
-    {label:'찬찬 펼침면',span:4,ratio:'4/5',src:null,alt:''},
-    {label:'속속 펼친 모습',span:4,ratio:'4/5',src:null,alt:''},
-    {label:'디테일 확대',span:6,ratio:'1/1',src:null,alt:''},
-    {label:'스티커 · 뱃지 · 명함',span:6,ratio:'1/1',src:null,alt:''}
+    {label:'벽 그래픽 쭉쭉과 관람객',span:12,ratio:'2200/1237',src:'img/photo/01.webp',alt:'벽 그래픽 앞에서 책을 펼쳐 보는 사람'},
+    {label:'벽 그래픽 쭉쭉',span:6,ratio:'2200/1571',src:'img/photo/02.webp',alt:'「말」에도… {생김새}가… 있거든! 벽 그래픽'},
+    {label:'작품 캡션',span:6,ratio:'2200/1571',src:'img/photo/03.webp',alt:'벽에 붙은 말투의 형태 작품 캡션'},
+    {label:'관람 모습',span:6,ratio:'3/2',src:'img/photo/04.webp',alt:'책상 앞에 모여 작업을 보는 관람객'},
+    {label:'뱃지',span:6,ratio:'3/2',src:'img/photo/07.webp',alt:'투명 상자에 담긴 표정 뱃지'},
+    {label:'네 권 함께',span:12,ratio:'3/2',src:'img/photo/06.webp',alt:'검정 책상 위에 놓인 소소, 세세, 찬찬, 속속'},
+    {label:'소소 펼침면',span:6,ratio:'3/2',src:'img/photo/08.webp',alt:'손에 들고 펼친 소소'},
+    {label:'찬찬 펼침면',span:6,ratio:'3/2',src:'img/photo/09.webp',alt:'손으로 넘기는 찬찬'},
+    {label:'속속 펼친 모습',span:6,ratio:'3/2',src:'img/photo/10.webp',alt:'책상 위에 펼쳐진 속속'},
+    {label:'소소와 세세',span:6,ratio:'3/2',src:'img/photo/11.webp',alt:'소소 표지와 뒤에 놓인 세세'}
   ],
   photoCredit:'', /* 사진 촬영자 이름. 비어 있으면 크레딧에 안 나옴 */
   /* 회고: 사용자 답변(2026.11.24)을 -다체로 정리. 없는 실패·성과를 더하지 않음 */
