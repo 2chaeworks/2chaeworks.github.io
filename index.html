@@ -73,6 +73,7 @@ p{margin:0 0 1em;max-width:36em}
 @media(prefers-reduced-motion:reduce){body,header{transition:none}}
 .index{width:100%;border-collapse:collapse}
 .index th{font-weight:var(--w);color:var(--dim);text-align:left;padding:0 12px 12px 0}
+.index td.t{font-size:clamp(16px,1.4vw,20px)}
 .index td{padding:18px 12px 18px 0;border-top:1px solid var(--line);vertical-align:baseline}
 .index tr:last-child td{border-bottom:1px solid var(--line)}
 .index tr.row{cursor:pointer}.index tr.row:hover td{background:var(--hover)}
@@ -223,7 +224,7 @@ const PROFILE={name:'이채민',title:'Visual Designer',email:'2chae.works@gmail
 
 const PROJECTS=[{
   id:'maltu', no:'01', title:'말투의 형태', year:'2026', field:'편집디자인 · 출판물 · 전시',
-  thumb:'covers', /* 목록에서 마우스를 올리면 네 매체 표지가 실제 크기 비율로 뜸. 다른 작업은 이미지 경로 하나를 넣으면 됨 */
+  thumb:null, /* 목록 호버 이미지 사용 안 함(2026.12.01, 작품 페이지와 중복). 'covers' 또는 이미지 경로를 넣으면 다시 뜸 */
   parts:'출판물 4종, 벽 그래픽, 스티커·뱃지, 명함',
   oneline:'일상의 사소한 이야기 100가지를 서로 다른 편집 형식으로 풀어내며, 시각적 형태가 내용의 인상과 해석을 어떻게 바꾸는지 보여준다.',
   /* intro: 졸업전시 캡션 원문 (사용자 제공) */
