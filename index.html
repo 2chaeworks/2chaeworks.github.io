@@ -67,14 +67,10 @@ p{margin:0 0 1em;max-width:36em}
 
 /* Work 목록 (메인) */
 .work{min-height:calc(100vh - 100px);display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(40px,8vh,96px)}
-.flow{flex:1;display:flex;flex-direction:column;justify-content:center;gap:clamp(28px,6vh,64px);margin:0 calc(-1*var(--pad)) clamp(32px,6vh,64px);overflow:hidden;font-size:12px;color:var(--flow,#9c9c9c);user-select:none;white-space:nowrap;word-spacing:1.4em}
-/* 방향은 한쪽으로 통일, 줄마다 속도만 조금씩 다르게 */
-.flow div span{display:inline-block;animation:flow var(--sp,140s) linear infinite}
-@keyframes flow{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 /* 커서 표정: 클릭(탭)할 때마다 143개 중 다른 표정으로 바뀐다 */
 .cur{position:fixed;left:0;top:0;pointer-events:none;z-index:30;font-size:14px;white-space:nowrap;color:var(--ink);transform:translate(-100px,-100px);transition:opacity .2s}
 @media(hover:none){.cur{display:none}}
-@media(prefers-reduced-motion:reduce){.flow div span{animation:none}body,header{transition:none}}
+@media(prefers-reduced-motion:reduce){body,header{transition:none}}
 .index{width:100%;border-collapse:collapse}
 .index th{font-weight:var(--w);color:var(--dim);text-align:left;padding:0 12px 12px 0}
 .index td{padding:18px 12px 18px 0;border-top:1px solid var(--line);vertical-align:baseline}
@@ -324,8 +320,6 @@ const PROJECTS=[{
 const FACES=["(o_o)(o-o)(o.o)(ovo)[owo](o~o)(o∧o)(ouo){o3o}(o=o)(oΔº)", "(º_º)(º-º)(º.º)(ºvº)[ºwº](º~º)(ºoº)(ºuº){º3º}(º=º)(ºΔ^)", "(^_^)(^-^)(^.^)(^v^)[^w^](^~^)(^o^)(^u^){^3^}(^=^)(^Δ-)", "(-_-)(-^-)(-.-)(-v-)[-w-](-~-)(-o-)(-u-){-3-}(-=-)(-Δ=)", "(=_=)(=^=)(=.=)(=v=)[=w=](=~=)(=o=)(=u=){=3=}(=n=)(=Δ*)", "(*_*)(*-*)(*.*)(*v*)[*w*](*~*)(*o*)(*u*){*3*}(*=*)(*Δ∂)", "(∂_∂)(∂-∂)(∂.∂)(∂v∂)[∂w∂](∂~∂)(∂o∂)(∂u∂){∂3∂}(∂=∂)(∂Δ+)", "(+_+)(+-+)(+.+)(+v+)[+w+](+~+)(+o+)(+u+){+3+}(+=+)(+Δ<)", "(>_<)(>-<)(>.<)(>v<)[>w<](>~<)(>o<)(>u<){>3<}(>=<)(>ΔT)", "(T_T)(T-T)(T.T)(TvT)[TwT](T~T)(ToT)(TuT){T3T}(T=T)(TΔu)", "(u_u)(u-u)(u.u)(uvu)[uwu](u~u)(uou)(unu){u3u}(u=u)(uΔ³)", "(³_³)(³-³)(³.³)(³v³)[³w³](³~³)(³o³)(³u³){³3³}(³=³)(³Δø)", "(ø_ø)(ø-ø)(ø.ø)(øvø)[øwø](ø~ø)(øoø)(øuø){ø3ø}(ø=ø)(øΔo)"].map(l=>l.match(/[\(\[\{][^\)\]\}]*[\)\]\}]/g));
 /* 헤더 표정: 페이지별 눈(명함 대표 표정의 눈) + 입. 링크에 마우스를 올리면 입이 o 로 바뀐다 */
 /* 메인 꾸밈: 명함 뒷면 표정 4줄이 한 방향으로 천천히 흐름 (확정) */
-const FLOW_ROWS=[0,4,8,12]; /* 4줄 */
-const FLOW_SPEED=['140s','170s','155s','185s']; /* 줄별 속도, 방향은 모두 같음 */
 const ALL_FACES=FACES.flat();
 const EYE={work:['=','u'],project:['*','~'],about:['∂','.'],contact:['*','o']};
 
@@ -375,7 +369,6 @@ const processSection=p=>`<section class="pad process"><div class="grid" style="m
 
 function home(){
   return `<section class="work pad">
-    <div class="flow" aria-hidden="true">${FLOW_ROWS.map((i,k)=>`<div style="--sp:${FLOW_SPEED[k]}"><span>${(FACES[i].join(' ')+' ').repeat(6)}</span></div>`).join('')}</div>
     <table class="index">
     <thead><tr><th colspan="4">Work (${PROJECTS.length})</th></tr></thead><tbody>
     ${PROJECTS.map(x=>`<tr class="row" data-go="${x.id}" tabindex="0"><td class="no">${esc(x.no)}</td><td class="t big"><a href="#${x.id}">${esc(x.title)}</a>${x.thumb==='covers'?thumbCovers(x):x.thumb?`<img class="thumb" src="${esc(x.thumb)}" alt="" loading="lazy">`:''}</td><td class="yr">${esc(x.year)}</td><td class="fd">${esc(x.field)}</td></tr>`).join('')}
