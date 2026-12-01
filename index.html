@@ -196,6 +196,7 @@ p{margin:0 0 1em;max-width:36em}
 .pcap{margin:4px 0 0}
 @media(max-width:760px){.pimgs{flex-direction:column}.pimgs figure{flex:none!important;width:100%}}
 .next{display:flex;justify-content:space-between;gap:16px;margin-top:64px}
+body[data-view=contact] .fcontact{display:none}
 footer{padding-top:30px;padding-bottom:30px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--dim)}
 [hidden]{display:none!important}
 </style>
@@ -206,7 +207,7 @@ footer{padding-top:30px;padding-bottom:30px;display:flex;justify-content:space-b
   <nav><a href="#work" data-v="work">Work</a><a href="#about" data-v="about">About</a><a href="#contact" data-v="contact">Contact</a></nav>
 </div></header>
 <main id="app"></main>
-<footer class="pad"><span>© 2026 이채민</span><span>2chae.works@gmail.com · @min.2chae</span></footer>
+<footer class="pad"><span>© 2026 이채민</span><span class="fcontact">2chae.works@gmail.com · @min.2chae</span></footer>
 
 <script src="vendor/page-flip.browser.js"></script>
 <script>
@@ -316,7 +317,7 @@ const PROJECTS=[{
     '아쉬움이 가장 큰 것은 《찬찬》이다. 매거진은 인터뷰, 특집, 테스트, 짧은 이야기처럼 성격이 다른 읽을거리가 서로 리듬을 만들어야 하는 매체다. 시간이 더 있었다면 그 구성을 훨씬 알차게 채웠을 것이다.',
     '만들면서 생각이 바뀐 지점도 있다. 처음에는 같은 내용을 다른 형식에 담으면 인상이 조금 달라지는 정도일 것이라고 생각했다. 실험하려던 결과를 실제로 나란히 놓고 보니, 형식이 붙들고 있는 것은 예상보다 훨씬 많았다. 글을 읽기 전부터 판형과 조판이 그 글을 어떤 태도로 대할지 먼저 정하고 있었다.',
     '《권위적인 책》에서 넘어오며 권위라는 주제는 내려놓았지만, 형식이 태도를 바꾼다는 생각은 끝까지 붙들었다. 다음에는 이 생각을 반대 방향으로 밀어보고 싶다. 누가 봐도 그 형식인데 완전히 파괴된 매체, 형식을 지키는 대신 무너뜨렸을 때 무엇이 남는지 보는 작업이다. 1학기에 멈춰 둔 《권위적인 책》도 끝까지 완성해보고 싶다.'],
-  credit:[['기획·글·편집·디자인','이채민']]
+  credit:[['기획·글·편집·디자인','이채민'],['지도교수','최슬기']]
 }];
 
 /* 명함 뒷면 표정 143개 (13줄 × 11개, 줄마다 눈은 같고 입만 바뀜) */
@@ -435,7 +436,7 @@ function route(){
   const view=p?'project':(h==='about'||h==='contact')?h:'work';
   app.innerHTML=p?project(p):view==='about'?about():view==='contact'?contact():home();
   if(p)initViewers(p);
-  const [theme]=THEME[view];document.body.dataset.theme=theme;curView=view;setFace();
+  const [theme]=THEME[view];document.body.dataset.theme=theme;document.body.dataset.view=view;curView=view;setFace();
   document.querySelectorAll('nav a[data-v]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===(p?'work':view)));
   window.scrollTo(0,0);
 }
