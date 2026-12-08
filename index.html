@@ -117,7 +117,7 @@ p{margin:0 0 1em;max-width:36em}
 .tbl tr.me td{color:#83E5AB}
 .mx{margin-top:40px}.mx svg{width:100%;height:auto;display:block;max-width:900px}
 @media(max-width:760px){.mx{overflow-x:auto}.mx svg{min-width:640px}.facts{grid-template-columns:minmax(0,1fr)}.tbl{font-size:13px;min-width:520px}}
-.sw{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}.sw i{display:block;aspect-ratio:1/1;border:1px solid var(--line)}.sw b,.sw span{display:block;font-size:12px;font-weight:var(--w);margin-top:8px}.sw span{color:var(--dim);margin-top:2px}@media(max-width:760px){.sw{grid-template-columns:repeat(3,1fr)}}
+.sw{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:16px}.sw i{display:block;aspect-ratio:3/2;border:1px solid var(--line)}.sw b,.sw span{display:block;font-size:12px;font-weight:var(--w);margin-top:8px}.sw span{color:var(--dim);margin-top:2px}@media(max-width:760px){.sw{grid-template-columns:repeat(3,1fr)}}
 .by{font-size:12px;color:var(--dim);margin:8px 0 0}
 .simplehero .body{grid-column:3 / 8}.simplehero .side{grid-column:8 / -1}@media(max-width:760px){.simplehero .body,.simplehero .side{grid-column:1 / -1}}
 .simplehero .side .caseimg{display:block;width:100%}.simplehero .side img{width:100%}.lead{margin-bottom:18px}.simplehero dl{margin-top:28px}
@@ -364,23 +364,25 @@ const PROJECTS=[{
 },{
   /* Pickle! — 화면은 흐름별로 골라 넣음. src:null 인 자리는 '이미지 대기'. 피그마에서 화면 PNG로 내보내 img/pickle/ 에 넣고 경로만 채우면 됨 */
   id:'pickle', no:'03', title:'Pickle!', year:'2025', field:'브랜딩 · 앱 디자인 (팀)', tags:['브랜딩','UX/UI'], type:'simple', thumb:null, bracket:'none',
-  hero:{src:'img/pickle/hero.webp', ratio:'2400/1500', alt:'Pickle! 화면'},
+  hero:{src:'img/pickle/hero.webp', ratio:'1920/1080', alt:'Pickle! 표지'},
   lead:'‘선택과부하’를 해결하는 초개인화 일정 네비게이팅 앱.',
   intro:['AI 기반 개인화가 강조될수록 선택지는 오히려 늘어나고, 사람들은 과도한 선택 앞에서 결정을 미룬다. Pickle은 사용자 데이터를 학습해 정제된 정보와 일정을 먼저 제안하는 초개인화 일정 네비게이터다.'],
   info:[['참여','3인 팀 프로젝트'],['기획 60%','문제 정의 · 서비스 기획 · 유저 플로우 설계'],['UI 100%','온보딩 · 캘린더 · 알림 · AI 대화 · 설정'],['Proto 100%','Figma 인터랙션 설계 및 프로토타입 전체'],['기간','2025.06'],['분류','브랜딩 · 앱 디자인'],['프로그램','Illustrator, Figma']],
   sections:[
     {label:'리서치', title:'왜 지금, 선택과부하인가',
-     text:['소비자 73%가 “선택지가 너무 많아 압도된다”고 답했고, 그중 74%는 결국 결정 자체를 포기했다(Accenture, Consumer Pulse Survey 2024). OTT 이용자는 무엇을 볼지 고르는 데 평균 7.4분을 쓰고, 그래도 못 정하면 21%가 시청을 포기했다(Nielsen, Total Audience Report 2019).',
-           'Google Calendar는 일정 기록과 공유는 강력하지만 ‘무엇을 할지’는 추천하지 않고, Reclaim.ai와 Motion은 업무 일정만 자동으로 배치한다. Pickle은 캘린더 자동화와 일상 전반(음식·코디·루틴)의 추천을 함께 제공해, 일정과 일상의 선택을 동시에 줄이는 자리를 잡았다.'],
+     text:['소비자 73%가 “선택지가 너무 많아 압도된다”고 답했고, 그중 74%는 결국 구매·결정 자체를 포기했다(Accenture, Consumer Pulse Survey 2024, 12개국 19,000명). OTT 이용자는 무엇을 볼지 고르는 데 평균 7.4분을 쓰고, 그래도 못 정하면 21%가 시청을 포기했다(Nielsen, Total Audience Report 2019).',
+           'Google Calendar는 일정 기록과 공유는 강력하지만 ‘무엇을 할지’는 추천하지 않고, Reclaim.ai와 Motion은 업무 일정만 자동으로 배치할 뿐 식사·코디·휴식 같은 일상의 선택은 다루지 않는다(Unite.AI 2026 AI 스케줄링 툴 비교 기준). Pickle은 캘린더 자동화와 일상 전반(음식·코디·루틴)의 추천을 함께 제공해, 일정과 일상의 선택을 동시에 줄이는 자리를 잡았다.'],
      imgs:[]},
     {label:'사용자', title:'페르소나와 핵심 플로우',
      text:['핵심 사용자는 바쁜 일상에서 매 순간 최적의 선택을 원하지만, 과도한 정보에 지쳐 결정을 미루는 사람이다. 반복적인 선택 상황(식사·이동·루틴)에서 피로를 크게 느끼며, AI가 먼저 제안해주는 서비스를 선호한다.',
            '앱 실행 → 온보딩 → 홈 피드 / 캘린더 → 날짜 선택 → 일정 추가·수정 / AI 피키 → 음성 명령 → 즉시 반영 / 알림창 → 필터 탭 → 상세 확인'],
      imgs:[]},
     {label:'브랜드', title:'귀엽고 둥글게, 말랑하고 상큼하게',
-     text:['오이 피클의 산미 있는 상큼함, 말랑한 질감, 작고 둥근 형태에서 디자인 언어를 추출했다. 오이를 닮은 타입으로 서비스 로고를, 피클 단면에서 심볼형 앱 로고를, 사용자의 일정을 서포트하는 캐릭터 ‘피키’를 만들었다.',
-           '메인 컬러 Pickle Green을 중심으로 네 가지 서브 컬러가 일정 카테고리를 구분하고, 타이포그래피는 Pretendard로 통일했다.'],
-     imgs:[{src:'img/pickle/brand-wordmark.webp',ratio:'1/1',label:'서비스 로고'},{src:'img/pickle/brand-symbol.webp',ratio:'1/1',label:'앱 로고'},{src:'img/pickle/brand-piki.webp',ratio:'1/1',label:'캐릭터 피키'}]},
+     text:['오이 피클의 산미 있는 상큼함, 말랑한 질감, 작고 둥근 형태에서 디자인 언어를 추출했다. 산미는 상큼한 컬러로, 말랑함은 유동적인 형태로, 작고 둥근 모양은 귀여운 인상으로 옮겼다. 복잡한 정보를 단순하고 경쾌하게 전달하는 것이 목표다.',
+           '서비스 로고는 오이를 닮은 형태의 타입으로 둥글고 유연한 분위기를 만들고, 앱 로고는 피클 단면에서 영감을 받은 심볼형으로 만들었다. 캐릭터 ‘피키’는 사용자의 일정을 서포트하는 존재다.',
+           '메인 컬러 Pickle Green(#00CE83)을 중심으로 서브 컬러가 일정 카테고리를 구분하고, 타이포그래피는 Pretendard로 통일해 한글 가독성과 UI 품질을 확보했다(26pt Bold · 20pt SemiBold · 16pt Regular · 12pt Caption).'],
+     swatches:[['Main · Pickle Green','#00CE83'],['Sub1','#BCD90C'],['Sub2','#FFAAB4'],['Sub3','#957ADE'],['Black','#222222'],['Gray','#E4E4E4']],
+     imgs:[{src:'img/pickle/brand-wordmark.webp',ratio:'577/384',label:'서비스 로고'},{src:'img/pickle/brand-symbol.webp',ratio:'580/384',label:'앱 로고'},{src:'img/pickle/brand-piki.webp',ratio:'580/384',label:'캐릭터 피키'}]},
     {label:'① 시작 · 온보딩', title:'취향과 생활 패턴을 모으는 진입', by:'온보딩 UI · 이채민',
      text:['소개 네 장으로 서비스를 보여준 뒤, 피키가 “궁금해요”라며 질문을 시작한다. 직업·활동 시간대·알림 유형, 관심 분야와 목표, 일정 관리 스타일을 세 단계로 나눠 한 화면의 부담을 줄였다.',
            '선택지는 모두 칩과 큰 버튼으로 만들어, 입력하지 않고 고르기만 해도 다음으로 넘어갈 수 있게 했다.'],
@@ -574,7 +576,7 @@ function projectSimple(p){
     ${sec.facts?`<div class="facts">${sec.facts.map(([t,b,d,src])=>`<div><span>${esc(t)}</span><b>${esc(b)}</b>${d?`<p>${esc(d)}</p>`:''}${src?`<small>출처 · ${esc(src)}</small>`:''}</div>`).join('')}</div>`:''}
     ${sec.table?`<div class="tblwrap"><table class="tbl"><thead><tr>${sec.table[0].map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${sec.table.slice(1).map(r=>`<tr class="${r[1]==='CREUS'?'me':''}">${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:''}
     ${sec.html||''}
-    ${sec.swatches?`<div class="sw">${sec.swatches.map(([n,h])=>`<div><i style="background:${h}"></i><b>${esc(n)}</b><span>${h}</span></div>`).join('')}</div>`:''}
+    ${sec.swatches?`<div class="sw" style="--n:${sec.swatches.length}">${sec.swatches.map(([n,h])=>`<div><i style="background:${h}"></i><b>${esc(n)}</b><span>${h}</span></div>`).join('')}</div>`:''}
     ${(sec.rows||[sec.imgs]).map(r=>rowImgs(r,sec.strip)).join('<div style="height:24px"></div>')}</section>`).join('')}
   <section class="pad"><div class="grid"><div class="label">크레딧</div><div class="body">${dl(p.credit)}</div></div>
     <div class="next"><a href="#work">← Work</a><a href="#about">About</a></div></section>`;
