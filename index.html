@@ -105,7 +105,7 @@ p{margin:0 0 1em;max-width:36em}
 @media(max-width:760px){.scale figcaption .dim{display:none}}
 /* 예시 네 개를 같은 높이로: 가로 폭을 각 이미지 비율만큼 나눠 가짐 */
 .case{display:flex;gap:var(--gap);align-items:flex-start}
-.strip{display:flex;gap:16px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}.strip figure{flex:0 0 200px;margin:0;scroll-snap-align:start}.strip img{width:100%;display:block}.strip figcaption{margin-top:8px;font-size:12px}@media(max-width:760px){.strip figure{flex-basis:150px}}
+.strip{display:flex;gap:16px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}.strip figure{flex:0 0 calc(200px * var(--r,1));margin:0;scroll-snap-align:start}.strip img{width:100%;display:block}.strip figcaption{margin-top:8px;font-size:12px}@media(max-width:760px){.strip figure{flex-basis:calc(150px * var(--r,1))}}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .facts>div{border-top:1px solid var(--line);padding-top:16px}
 .facts span{display:block;font-size:12px;color:var(--dim);margin-bottom:10px}
@@ -363,7 +363,7 @@ const PROJECTS=[{
 },{
   /* Pickle! — 화면은 흐름별로 골라 넣음. src:null 인 자리는 '이미지 대기'. 피그마에서 화면 PNG로 내보내 img/pickle/ 에 넣고 경로만 채우면 됨 */
   id:'pickle', no:'03', title:'Pickle!', year:'2025', field:'브랜딩 · 앱 디자인 (팀)', tags:['브랜딩','UX/UI'], type:'simple', thumb:null, bracket:'none',
-  hero:{src:null, ratio:'16/10', alt:'Pickle! 대표 이미지'},
+  hero:{src:'img/pickle/hero.webp', ratio:'2400/1500', alt:'Pickle! 화면'},
   lead:'‘선택과부하’를 해결하는 초개인화 일정 네비게이팅 앱.',
   intro:['AI 기반 개인화가 강조될수록 선택지는 오히려 늘어나고, 사람들은 과도한 선택 앞에서 결정을 미룬다. Pickle은 사용자 데이터를 학습해 정제된 정보와 일정을 먼저 제안하는 초개인화 일정 네비게이터다.'],
   info:[['참여','3인 팀 프로젝트'],['역할','기획 60% · UI 100% · 프로토타입 100%'],['기간','2025.06'],['분류','브랜딩 · 앱 디자인'],['프로그램','Illustrator, Figma']],
@@ -379,24 +379,31 @@ const PROJECTS=[{
     {label:'브랜드', title:'귀엽고 둥글게, 말랑하고 상큼하게',
      text:['오이 피클의 산미 있는 상큼함, 말랑한 질감, 작고 둥근 형태에서 디자인 언어를 추출했다. 오이를 닮은 타입으로 서비스 로고를, 피클 단면에서 심볼형 앱 로고를, 사용자의 일정을 서포트하는 캐릭터 ‘피키’를 만들었다.',
            '메인 컬러 Pickle Green을 중심으로 네 가지 서브 컬러가 일정 카테고리를 구분하고, 타이포그래피는 Pretendard로 통일했다.'],
-     imgs:[{src:null,ratio:'1/1',label:'서비스 로고'},{src:null,ratio:'1/1',label:'앱 로고'},{src:null,ratio:'1/1',label:'캐릭터 피키'}]},
-    {label:'① 온보딩', title:'취향과 생활 습관을 모으는 진입',
-     text:['관심사 선택 UI를 피클 모양 체크박스로 구현해 브랜드 정체성과 선택하는 재미를 함께 담았다.'],
-     strip:true, imgs:[{src:null,ratio:'393/852',label:'스플래시'},{src:null,ratio:'393/852',label:'소개 · Pick으로 시작하는 하루'},{src:null,ratio:'393/852',label:'소개 · 검색보다 쉬운 선택'},{src:null,ratio:'393/852',label:'소개 · 보이스 대화'},{src:null,ratio:'393/852',label:'소개 · 나만의 홈'},{src:null,ratio:'393/852',label:'로그인'},{src:null,ratio:'393/852',label:'질문 · 관심 분야'},{src:null,ratio:'393/852',label:'질문 · 목표'},{src:null,ratio:'393/852',label:'질문 · 일정 관리 스타일'},{src:null,ratio:'393/852',label:'완료'}]},
-    {label:'② 홈 · 캘린더', title:'오늘의 가장 중요한 일정이 먼저',
-     text:['홈 피드 상단에 오늘의 가장 중요한 일정을 풀카드로 노출해 첫 화면에서 핵심 정보를 바로 알 수 있게 했다. 캘린더 날짜를 누르면 그날 일정이 하단 슬라이드로 펼쳐져, 페이지 전환 없이 맥락이 유지된다.',
-           '일정은 카테고리별 컬러 바(데이트·업무·취미)로 한눈에 구분된다.'],
-     strip:true, imgs:[{src:null,ratio:'393/852',label:'홈 피드'},{src:null,ratio:'393/852',label:'홈 · 이동 경로 카드'},{src:null,ratio:'393/852',label:'캘린더'},{src:null,ratio:'393/852',label:'캘린더 · 날짜 선택'},{src:null,ratio:'393/852',label:'일정 추가'},{src:null,ratio:'393/852',label:'일정 수정'}]},
-    {label:'③ 알림 · AI', title:'말로 정리하는 하루',
-     text:['필터 탭(전체·피키챗·일정·추천)으로 알림 유형을 나눠 중요한 알림을 먼저 보여주고, AI와의 대화 기록은 알림창에 남겨 놓친 제안을 다시 확인할 수 있게 했다.',
-           '음성 기반 AI ‘피키’에게 말로 요청하면 일정에 바로 반영된다.'],
-     strip:true, imgs:[{src:null,ratio:'393/852',label:'알림'},{src:null,ratio:'393/852',label:'AI 피키 대화'},{src:null,ratio:'393/852',label:'피키 · 음성 입력'}]},
-    {label:'④ 추천', title:'고르는 대신 골라주기',
-     text:['이동 경로, 식당, 옷, 관심사 피드까지 일상의 반복적인 선택을 Pickle이 먼저 제안한다. 추천 관심사는 그리드 카드로 가볍게 배치해, 강제되지 않는 탐색 경험을 만들었다.'],
-     strip:true, imgs:[{src:null,ratio:'393/852',label:'이동 경로 · 지도'},{src:null,ratio:'393/852',label:'이동 경로 · 상세'},{src:null,ratio:'393/852',label:'식당 추천'},{src:null,ratio:'393/852',label:'식당 · 메뉴'},{src:null,ratio:'393/852',label:'옷 추천'},{src:null,ratio:'393/852',label:'옷 · 상세'},{src:null,ratio:'393/852',label:'관심사 피드'},{src:null,ratio:'393/852',label:'관심사 · 상세'}]},
-    {label:'⑤ 설정', title:'언제든 다시 고칠 수 있게',
-     text:['설정에서 관심사를 수정하면 홈 피드에 바로 반영돼, 온보딩에서 입력한 정보를 언제든 다시 편집할 수 있다. 테마 설정에서는 서브 컬러별로 앱의 분위기를 바꿀 수 있다.'],
-     strip:true, imgs:[{src:null,ratio:'393/852',label:'설정'},{src:null,ratio:'393/852',label:'테마 · 퍼플'},{src:null,ratio:'393/852',label:'테마 · 라임'},{src:null,ratio:'393/852',label:'테마 · 핑크'}]},
+     imgs:[{src:'img/pickle/brand-wordmark.webp',ratio:'1/1',label:'서비스 로고'},{src:'img/pickle/brand-symbol.webp',ratio:'1/1',label:'앱 로고'},{src:'img/pickle/brand-piki.webp',ratio:'1/1',label:'캐릭터 피키'}]},
+    {label:'① 시작 · 온보딩', title:'취향과 생활 패턴을 모으는 진입',
+     text:['소개 네 장으로 서비스를 보여준 뒤, 피키가 “궁금해요”라며 질문을 시작한다. 직업·활동 시간대·알림 유형, 관심 분야와 목표, 일정 관리 스타일을 세 단계로 나눠 한 화면의 부담을 줄였다.',
+           '선택지는 모두 칩과 큰 버튼으로 만들어, 입력하지 않고 고르기만 해도 다음으로 넘어갈 수 있게 했다.'],
+     strip:true, imgs:[{src:'img/pickle/a01.webp',ratio:'720/1561',label:'스플래시'},{src:'img/pickle/a02.webp',ratio:'720/1561',label:'소개 · 당신만의 Pick'},{src:'img/pickle/a03.webp',ratio:'720/1561',label:'소개 · 검색보다 쉬운 선택'},{src:'img/pickle/a04.webp',ratio:'720/1561',label:'소개 · 보이스 대화'},{src:'img/pickle/a05.webp',ratio:'720/1561',label:'소개 · 나만의 홈'},{src:'img/pickle/a06.webp',ratio:'720/1561',label:'로그인'},{src:'img/pickle/a07.webp',ratio:'720/1561',label:'온보딩 시작'},{src:'img/pickle/a08.webp',ratio:'720/1561',label:'질문 · 직업 · 시간대 · 알림'},{src:'img/pickle/a09.webp',ratio:'720/1561',label:'질문 · 관심 분야 · 목표'},{src:'img/pickle/a10.webp',ratio:'720/1561',label:'질문 · 일정 관리 스타일'},{src:'img/pickle/a11.webp',ratio:'720/1561',label:'완료'}]},
+    {label:'② 홈 · 피키', title:'오늘의 가장 중요한 일정이 먼저',
+     text:['홈 상단에 오늘의 가장 중요한 일정을 풀카드로 노출해 첫 화면에서 핵심 정보를 바로 알 수 있게 했다. 카드를 넘기면 식사 다음의 이동 경로처럼 이어지는 일정이 나온다. 아래에는 추천 관심사를 그리드 카드로 가볍게 배치했다.',
+           '가운데 피키 버튼을 누르면 “무엇을 도와드릴까요?”가 뜨고, 말하거나 검색해서 일정을 바로 추가할 수 있다. 알림은 전체·안 읽음·피키 Chat·일정·추천 필터로 나눴다.'],
+     strip:true, imgs:[{src:'img/pickle/b01.webp',ratio:'720/2313',label:'홈 · 오늘의 일정'},{src:'img/pickle/b02.webp',ratio:'720/2313',label:'홈 · 이동 경로 카드'},{src:'img/pickle/b03.webp',ratio:'720/1559',label:'피키 호출'},{src:'img/pickle/b04.webp',ratio:'720/1559',label:'일정 추가'},{src:'img/pickle/b05.webp',ratio:'720/1561',label:'알림'}]},
+    {label:'③ 캘린더', title:'페이지를 넘기지 않고 하루를 본다',
+     text:['주간 캘린더에서 날짜를 누르면 그날 일정이 아래로 펼쳐져 맥락이 유지된다. 일정은 데이트·업무·취미·기타 카테고리별 컬러 바로 구분하고, 월간 보기에서는 점으로 하루의 일정 구성을 보여준다.',
+           '일정 상세에는 피키가 그 일정에 맞춘 팁을 붙여준다.'],
+     strip:true, imgs:[{src:'img/pickle/c01.webp',ratio:'720/1875',label:'캘린더 · 주간'},{src:'img/pickle/c02.webp',ratio:'720/2569',label:'캘린더 · 월간'},{src:'img/pickle/c03.webp',ratio:'720/1561',label:'일정 상세 · Piki’s Tip'},{src:'img/pickle/c04.webp',ratio:'720/1561',label:'일정 수정'},{src:'img/pickle/c05.webp',ratio:'720/1561',label:'날짜 변경'},{src:'img/pickle/c06.webp',ratio:'720/1561',label:'일정 추가'}]},
+    {label:'④ 관심사', title:'관심사가 피드가 된다',
+     text:['설정의 관심사 수정에서 분류를 편집하거나 추천 관심사를 추가하면 홈 피드에 반영된다. 관심사 상세는 탭으로 나눠, 야구 경기 하나도 순위 변화·주요 활약·공격 흐름·투수진·총평으로 골라 읽을 수 있게 했다.'],
+     strip:true, imgs:[{src:'img/pickle/d01.webp',ratio:'720/1561',label:'설정'},{src:'img/pickle/d02.webp',ratio:'720/1561',label:'관심사 분류'},{src:'img/pickle/d03.webp',ratio:'720/1561',label:'관심사 편집'},{src:'img/pickle/d04.webp',ratio:'720/1561',label:'관심사 추가 · 추천'},{src:'img/pickle/d05.webp',ratio:'720/1561',label:'관심사 상세 · 순위 변화'},{src:'img/pickle/d06.webp',ratio:'720/1561',label:'주요 활약'},{src:'img/pickle/d07.webp',ratio:'720/1561',label:'공격 흐름'},{src:'img/pickle/d08.webp',ratio:'720/1561',label:'투수진'},{src:'img/pickle/d09.webp',ratio:'720/1561',label:'총평'}]},
+    {label:'⑤ 식당', title:'고르는 대신 골라주기',
+     text:['원하는 조건을 말하면 피키가 식당을 골라준다. 영업 상태·거리·음식 종류·목적으로 조건을 좁힐 수 있고, 결과는 실시간 상황·정보·메뉴·지도 탭으로 정리했다. 실시간 상황에는 웨이팅과 거리, 그리고 예약·주차 같은 팁을 함께 보여준다.'],
+     strip:true, imgs:[{src:'img/pickle/e01.webp',ratio:'720/1561',label:'식당 · 검색 중'},{src:'img/pickle/e02.webp',ratio:'720/1561',label:'식당 · 조건 필터'},{src:'img/pickle/e03.webp',ratio:'720/1561',label:'실시간 상황 · Piki’s Tip'},{src:'img/pickle/e04.webp',ratio:'720/1561',label:'정보'},{src:'img/pickle/e05.webp',ratio:'720/1561',label:'메뉴'},{src:'img/pickle/e06.webp',ratio:'720/1561',label:'지도'}]},
+    {label:'⑥ 이동 경로', title:'일정과 일정 사이의 이동까지',
+     text:['하루의 일정을 순서대로 이은 경로를 지도와 타임라인으로 보여준다. 경로 재탐색에서 이동 수단을 고르면 수단마다 다른 스타일 옵션(최단시간·안 막히는·산책하기 좋은 등)이 나온다.'],
+     strip:true, imgs:[{src:'img/pickle/f01.webp',ratio:'720/1840',label:'이동 경로'},{src:'img/pickle/f02.webp',ratio:'720/1561',label:'경로 재탐색'},{src:'img/pickle/f03.webp',ratio:'720/1561',label:'경유지 추가'},{src:'img/pickle/f04.webp',ratio:'720/1561',label:'자차'},{src:'img/pickle/f05.webp',ratio:'720/1561',label:'도보'},{src:'img/pickle/f06.webp',ratio:'720/1561',label:'버스'}]},
+    {label:'⑦ 옷', title:'내 옷장에서 고르는 오늘의 코디',
+     text:['내 옷장에 등록한 옷으로 오늘의 코디를 추천한다. 마음에 들지 않는 아이템만 골라 다른 옷이나 비슷한 옷을 다시 추천받을 수 있다.'],
+     strip:true, imgs:[{src:'img/pickle/g01.webp',ratio:'720/1561',label:'내 옷장'},{src:'img/pickle/g02.webp',ratio:'720/1561',label:'옷 상세'},{src:'img/pickle/g03.webp',ratio:'720/1561',label:'오늘의 추천 코디'},{src:'img/pickle/g04.webp',ratio:'720/1561',label:'다른 옷 추천받기'}]},
     {label:'회고', title:'더 가볍고 더 나답게',
      text:['선택과부하를 해결하는 앱을 직접 기획하고 UI를 설계하며, 단순한 기능 구현이 아니라 사용자의 인지 부하를 줄이는 디자인 판단을 반복적으로 훈련했다. 화면의 인터랙션을 일관된 플로우로 연결하며 전체 경험을 설계하는 시각을 기를 수 있었다.'],
      imgs:[]}
@@ -552,7 +559,7 @@ const slot=x=>`<div class="slot" style="aspect-ratio:${x.ratio}"><span>이미지
 const rowImgs=(imgs,strip)=>{if(!imgs.length)return'';const real=imgs.filter(x=>x.src),all=real.map(x=>[x.src]);
   return `<div class="${strip?'strip':'case'}">${imgs.map(x=>{const [w,h]=x.ratio.split('/').map(Number);
     const inner=x.src?`<button class="zoomable caseimg" type="button" data-lb='${esc(JSON.stringify(all))}' data-start="${real.indexOf(x)}" aria-label="${esc(x.label)} 크게 보기"><img src="${esc(x.src)}" alt="${esc(x.label)}" loading="lazy" style="aspect-ratio:${x.ratio}"></button>`:slot(x);
-    return `<figure${strip?'':` style="flex:${(w/h).toFixed(3)} 1 0"`}>${inner}${x.label?`<figcaption>${esc(x.label)}</figcaption>`:''}</figure>`}).join('')}</div>`};
+    return `<figure style="${strip?`--r:${(w/h/0.4612).toFixed(3)}`:`flex:${(w/h).toFixed(3)} 1 0`}">${inner}${x.label?`<figcaption>${esc(x.label)}</figcaption>`:''}</figure>`}).join('')}</div>`};
 function projectSimple(p){
   return `<section class="pad hero">
     <p class="dim">${esc(p.no)} · ${esc(p.year)} · ${esc(p.field)}</p>
