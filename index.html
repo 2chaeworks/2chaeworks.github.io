@@ -75,7 +75,12 @@ p{margin:0 0 1em;max-width:36em}
 .index th{font-weight:var(--w);color:var(--dim);text-align:left;padding:0 12px 12px 0}
 .index td.t{font-size:clamp(16px,1.4vw,20px)}
 .index td{padding:18px 12px 18px 0;border-top:1px solid var(--line);vertical-align:baseline}
-.index tr:last-child td{border-bottom:1px solid var(--line)}
+.index tbody{border-bottom:1px solid var(--line)}
+.filter{display:flex;flex-wrap:wrap;gap:6px 22px}
+.filter button{font:inherit;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;opacity:.38}
+.filter button span{font-size:.8em;vertical-align:super;margin-left:1px}
+.filter button[aria-pressed=true]{opacity:1}.filter button:not([disabled]):hover{opacity:1}.filter button[disabled]{cursor:default;opacity:.18}
+.index tr[hidden]{display:none!important}
 .index tr.row{cursor:pointer}.index tr.row:hover td{background:var(--hover)}
 .index .no{width:4em}.index .yr{width:6em}.index .fd{width:16em}
 .index .t{position:relative}
@@ -85,7 +90,7 @@ p{margin:0 0 1em;max-width:36em}
 .thumbs{display:flex;align-items:flex-end;gap:10px;box-shadow:none}
 .thumbs img{width:auto;display:block;box-shadow:0 2px 14px rgba(0,0,0,.12)}
 @media(hover:none){.thumb{display:none}}
-@media(max-width:760px){.index thead{display:none}.index tr{display:grid;grid-template-columns:2.6em 1fr;border-top:1px solid var(--line);padding:14px 0}.index tr:last-child{border-bottom:1px solid var(--line)}.index td{border:0!important;padding:2px 0}.index td.yr,.index td.fd{grid-column:2;width:auto}.index td.fd{color:var(--dim)}}
+@media(max-width:760px){.index thead tr{display:block;border:0;padding:0 0 14px}.index thead th{display:block;padding:0}.index tr{display:grid;grid-template-columns:2.6em 1fr;border-top:1px solid var(--line);padding:14px 0}.index tbody{display:block}.index td{border:0!important;padding:2px 0}.index td.yr,.index td.fd{grid-column:2;width:auto}.index td.fd{color:var(--dim)}}
 
 /* 프로젝트 상세 */
 .hero .big{margin-top:14px;max-width:24em}
@@ -226,7 +231,7 @@ const PROFILE={name:'이채민',title:'Visual Designer',email:'2chae.works@gmail
 /* 사이트에서 뺀 것(PDF 포폴·이력서에만): Tools 목록, 디지털미디어디자인과(2024.03–08), 총학생회 협치국원 */
 
 const PROJECTS=[{
-  id:'maltu', no:'01', title:'말투의 형태', year:'2026', field:'편집디자인 · 출판물 · 전시',
+  id:'maltu', no:'01', title:'말투의 형태', year:'2026', field:'편집디자인 · 출판물 · 전시', tags:['편집'],
   thumb:null, /* 목록 호버 이미지 사용 안 함(2026.12.01, 작품 페이지와 중복). 'covers' 또는 이미지 경로를 넣으면 다시 뜸 */
   parts:'출판물 4종, 벽 그래픽, 스티커·뱃지, 명함',
   oneline:'일상의 사소한 이야기 100가지를 서로 다른 편집 형식으로 풀어내며, 시각적 형태가 내용의 인상과 해석을 어떻게 바꾸는지 보여준다.',
@@ -321,7 +326,7 @@ const PROJECTS=[{
 },{
   /* 가벼운 공통 틀(type:'simple'): 첫 화면 → 개요 → 섹션(글+이미지) → 크레딧.
      이미지는 기존 PDF 포트폴리오 화면에서 잘라 씀(2026.12.08). 원본 받으면 img/mist/ 파일만 교체 */
-  id:'mist', no:'02', title:'살의 안개', en:'Mist of the Flesh', year:'2026', field:'포스터 · 전시 그래픽 · 명함', type:'simple', thumb:null,
+  id:'mist', no:'02', title:'살의 안개', en:'Mist of the Flesh', year:'2026', field:'포스터 · 전시 그래픽 · 명함', tags:['그래픽'], type:'simple', thumb:null,
   hero:{src:'img/mist/poster.webp', ratio:'642/908', alt:'살의 안개 포스터'},
   lead:'그림 위를 떠도는 안개처럼, 손으로 쓴 제목이 화면을 흐릿하게 덮는다.',
   intro:['작가 황 호의 개인전 〈살의 안개〉의 포스터, 배너, 엽서, 작가 명함을 디자인했다.'],
@@ -344,7 +349,7 @@ const PROJECTS=[{
   credit:[['디자인 · 명함 문구','이채민'],['작품 · 영문 레터링 · 서명','황 호']]
 },{
   /* Pickle! — 화면은 흐름별로 골라 넣음. src:null 인 자리는 '이미지 대기'. 피그마에서 화면 PNG로 내보내 img/pickle/ 에 넣고 경로만 채우면 됨 */
-  id:'pickle', no:'03', title:'Pickle!', year:'2025', field:'브랜딩 · 앱 디자인 (팀)', type:'simple', thumb:null, bracket:'none',
+  id:'pickle', no:'03', title:'Pickle!', year:'2025', field:'브랜딩 · 앱 디자인 (팀)', tags:['브랜딩','UX/UI'], type:'simple', thumb:null, bracket:'none',
   hero:{src:null, ratio:'16/10', alt:'Pickle! 대표 이미지'},
   lead:'‘선택과부하’를 해결하는 초개인화 일정 네비게이팅 앱.',
   intro:['AI 기반 개인화가 강조될수록 선택지는 오히려 늘어나고, 사람들은 과도한 선택 앞에서 결정을 미룬다. Pickle은 사용자 데이터를 학습해 정제된 정보와 일정을 먼저 제안하는 초개인화 일정 네비게이터다.'],
@@ -437,11 +442,13 @@ const processSection=p=>`<section class="pad process"><div class="grid" style="m
   </div></details>`}).join('')}
 </section>`;
 
+const CATS=['편집','브랜딩','UX/UI','그래픽'];let curCat='전체';
 function home(){
   return `<section class="work pad">
     <table class="index">
-    <thead><tr><th colspan="4">Work (${PROJECTS.length})</th></tr></thead><tbody>
-    ${PROJECTS.map(x=>`<tr class="row" data-go="${x.id}" tabindex="0"><td class="no">${esc(x.no)}</td><td class="t big"><a href="#${x.id}">${esc(x.title)}</a>${x.thumb==='covers'?thumbCovers(x):x.thumb?`<img class="thumb" src="${esc(x.thumb)}" alt="" loading="lazy">`:''}</td><td class="yr">${esc(x.year)}</td><td class="fd">${esc(x.field)}</td></tr>`).join('')}
+    <thead><tr><th colspan="4"><div class="filter" role="group" aria-label="분야별 보기">${['전체',...CATS].map(c=>{const n=c==='전체'?PROJECTS.length:PROJECTS.filter(x=>x.tags.includes(c)).length;
+      return `<button type="button" data-cat="${esc(c)}" aria-pressed="${c===curCat}"${n?'':' disabled'}>${c==='전체'?'Work':esc(c)} <span>${n}</span></button>`}).join('')}</div></th></tr></thead><tbody>
+    ${PROJECTS.map(x=>`<tr class="row" data-go="${x.id}" tabindex="0"${curCat==='전체'||x.tags.includes(curCat)?'':' hidden'}><td class="no">${esc(x.no)}</td><td class="t big"><a href="#${x.id}">${esc(x.title)}</a>${x.thumb==='covers'?thumbCovers(x):x.thumb?`<img class="thumb" src="${esc(x.thumb)}" alt="" loading="lazy">`:''}</td><td class="yr">${esc(x.year)}</td><td class="fd">${esc(x.field)}</td></tr>`).join('')}
     </tbody></table></section>`;
 }
 
@@ -577,6 +584,9 @@ const moveCur=(x,y)=>{cur.style.transform=`translate(${x+14}px,${y+14}px)`};
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse')moveCur(e.clientX,e.clientY)});
 addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;nextFace();moveCur(e.clientX,e.clientY)}); /* 폰·태블릿(터치)에서는 표정 커서 없음 */
 const setFace=m=>{const[e,d]=EYE[curView];face.textContent=`!(${e}${m||d}${e})♡`};
+app.addEventListener('click',e=>{const f=e.target.closest('.filter button');if(!f)return;curCat=f.dataset.cat;
+  app.querySelectorAll('.filter button').forEach(b=>b.setAttribute('aria-pressed',b===f));
+  app.querySelectorAll('.index tr[data-go]').forEach(r=>{const x=PROJECTS.find(p=>p.id===r.dataset.go);r.hidden=!(curCat==='전체'||x.tags.includes(curCat))})});
 app.addEventListener('click',e=>{const r=e.target.closest('tr[data-go]');if(r&&!e.target.closest('a'))location.hash=r.dataset.go});
 app.addEventListener('keydown',e=>{const r=e.target.closest('tr[data-go]');if(r&&e.key==='Enter')location.hash=r.dataset.go});
 addEventListener('hashchange',route);route();
