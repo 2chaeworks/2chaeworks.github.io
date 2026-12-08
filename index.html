@@ -320,11 +320,11 @@ const PROJECTS=[{
 },{
   /* 가벼운 공통 틀(type:'simple'): 첫 화면 → 개요 → 섹션(글+이미지) → 크레딧.
      이미지는 기존 PDF 포트폴리오 화면에서 잘라 씀(2026.12.08). 원본 받으면 img/mist/ 파일만 교체 */
-  id:'mist', no:'02', title:'살의 안개', en:'Mist of the Flesh', year:'2026', field:'포스터 · 전시 그래픽', type:'simple', thumb:null,
+  id:'mist', no:'02', title:'살의 안개', en:'Mist of the Flesh', year:'2026', field:'포스터 · 전시 그래픽 · 명함', type:'simple', thumb:null,
   hero:{src:'img/mist/poster.webp', ratio:'642/908', alt:'살의 안개 포스터'},
   lead:'그림 위를 떠도는 안개처럼, 손으로 쓴 제목이 화면을 흐릿하게 덮는다.',
-  intro:['화가 황 호의 개인전 〈살의 안개〉 포스터와 배너를 디자인했다.'],
-  info:[['클라이언트','황 호 / Combine Works Art Space'],['기간','2026.08'],['범위','포스터, 배너 2종'],['전시','2026.08.12 – 08.29, Combine Works Gallery'],['프로그램','InDesign']],
+  intro:['작가 황 호의 개인전 〈살의 안개〉의 포스터, 배너, 엽서를 디자인했고, 전시가 끝난 뒤 작가의 개인 명함을 이어서 작업했다.'],
+  info:[['클라이언트','황 호 / Combine Works Art Space'],['기간','2026.08 (명함 2026.10)'],['범위','포스터, 배너 2종, 엽서, 작가 명함'],['전시','2026.08.12 – 08.29, Combine Works Gallery'],['프로그램','InDesign']],
   sections:[
     {label:'타이틀', title:'그림과 겹쳐 흐르는 손글씨',
      text:['영문 타이틀을 반투명한 분필 질감의 손글씨로 써서 ‘안개’를 시각화했다. 레터링이 그림을 가리지 않고 겹쳐 흐르며, 작품과 타이포그래피가 한 화면 안에서 섞인다.',
@@ -332,7 +332,13 @@ const PROJECTS=[{
      imgs:[{src:'img/mist/painting.webp',ratio:'393/494',label:'원화'},{src:'img/mist/poster.webp',ratio:'642/908',label:'포스터'}]},
     {label:'확장', title:'배너',
      text:['아웃사이드 배너와 스탠드 배너를 제작하였다.'],
-     imgs:[{src:'img/mist/banner-stand.webp',ratio:'351/878',label:'배너'},{src:'img/mist/banner-outside.webp',ratio:'628/879',label:'배너'}]}
+     imgs:[{src:'img/mist/banner-stand.webp',ratio:'351/878',label:'배너'},{src:'img/mist/banner-outside.webp',ratio:'628/879',label:'배너'}]},
+    {label:'엽서', title:'엽서',
+     text:['한 면에는 작품을, 다른 면에는 포스터와 같은 세로 제목과 전시 정보를 담았다. 152 × 102mm.'],
+     imgs:[{src:'img/mist/postcard-front.webp',ratio:'1796/1205',label:'엽서 · 작품 면'},{src:'img/mist/postcard-back.webp',ratio:'1796/1205',label:'엽서 · 정보 면'}]},
+    {label:'명함', title:'작가 명함',
+     text:['전시 이후 따로 의뢰받은 작가 황 호의 개인 명함. 한 면에는 작가의 문장을, 다른 면에는 이름과 연락처를 담았다. 85 × 55mm.','사이트에서는 작가의 연락처를 가렸다.'],
+     imgs:[{src:'img/mist/card-front.webp',ratio:'1004/650',label:'명함 · 문장 면'},{src:'img/mist/card-back.webp',ratio:'1004/650',label:'명함 · 이름 면'}]}
   ],
   credit:[['디자인','이채민'],['작품','황 호']]
 }];
