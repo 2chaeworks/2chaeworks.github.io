@@ -118,6 +118,16 @@ p{margin:0 0 1em;max-width:36em}
 .mx{margin-top:40px}.mx svg{width:100%;height:auto;display:block;max-width:900px}
 @media(max-width:760px){.mx{overflow-x:auto}.mx svg{min-width:640px}.facts{grid-template-columns:minmax(0,1fr)}.tbl{font-size:13px;min-width:520px}}
 .sw{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:16px}.sw i{display:block;aspect-ratio:3/2;border:1px solid var(--line)}.sw b,.sw span{display:block;font-size:12px;font-weight:var(--w);margin-top:8px}.sw span{color:var(--dim);margin-top:2px}@media(max-width:760px){.sw{grid-template-columns:repeat(3,1fr)}}
+@font-face{font-family:Goyang;src:url(fonts/goyang.woff2) format("woff2");font-display:block}
+.gy{font-family:Goyang,var(--font);font-weight:400}
+.gy-set{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));row-gap:.25em;font-size:clamp(26px,4.4vw,72px);line-height:1.1}.gy-set span{text-align:center}
+.gy-parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}.gy-col{border-top:1px solid var(--line);padding-top:16px}
+.gy-k{margin:0 0 18px;color:var(--dim);font-size:12px}.gy-ex{margin-bottom:26px}.gy-ex small{display:block;color:var(--dim);font-size:11px;margin-bottom:6px}.gy-ex b{display:block;font-size:clamp(28px,3vw,44px);line-height:1.15}
+.gy-metric{margin-top:32px;max-width:900px}.gy-metric svg{display:block;width:100%;height:auto;overflow:visible}.gy-metric text{font-family:var(--font)}.gy-metric text.gy{font-family:Goyang}
+.gy-size>div{display:grid;grid-template-columns:5em 1fr;gap:16px;align-items:baseline;border-top:1px solid var(--line);padding:16px 0}.gy-size>div:last-child{border-bottom:1px solid var(--line)}.gy-size span{color:var(--dim);font-size:12px}.gy-size p{margin:0;line-height:1.3}
+.gy-text{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}.gy-text p{margin:0;border-top:1px solid var(--line);padding-top:20px;white-space:pre-line;font-size:clamp(24px,2.6vw,38px);line-height:1.35}
+.gy-cite{color:var(--dim);font-size:12px;margin:24px 0 0}
+@media(max-width:760px){.gy-set{grid-template-columns:repeat(8,minmax(0,1fr))}.gy-parts,.gy-text{grid-template-columns:minmax(0,1fr)}.gy-size>div{grid-template-columns:3.4em 1fr}}
 .by{font-size:12px;color:var(--dim);margin:8px 0 0}
 .simplehero .body{grid-column:3 / 8}.simplehero .side{grid-column:8 / -1}@media(max-width:760px){.simplehero .body,.simplehero .side{grid-column:1 / -1}}
 .simplehero .side .caseimg{display:block;width:100%}.simplehero .side img{width:100%}.lead{margin-bottom:18px}.simplehero dl{margin-top:28px}
@@ -516,6 +526,31 @@ const PROJECTS=[{
                     [{src:'img/creus/sign.webp',ratio:'2000/1500',label:'사인'},{src:'img/creus/phone.webp',ratio:'2000/1500',label:'웹사이트 · 모바일'}]]}
   ],
   credit:[['리서치','팀'],['브랜딩 디자인','이채민']]
+},{
+  id:'goyang', no:'05', title:'고양이 담벼락체', year:'2025', field:'한글 디스플레이 서체', tags:['타이포그래피'], type:'simple', thumb:null, bracket:'none',
+  hero:{src:'img/goyang/hero.webp', ratio:'1/1', alt:'고양이 담벼락체로 쓴 고양이 담벼락'},
+  lead:'담벼락 위에서 당당히 쉬는 고양이에서 출발해, 두껍고 안정적인 한글 디스플레이 서체를 만들었다.',
+  intro:['이 페이지의 글자 견본은 이미지가 아니라 실제 서체로 조판했다.'],
+  info:[['분류','한글 디스플레이 서체'],['글자 수','한글 64자 (문장 기준)'],['기간','2025.04 – 06'],['프로그램','Glyphs']],
+  sections:[
+    {label:'글자판', title:'문장에서 고른 64자',
+     text:['책 속 문장에 쓰인 한글 64자. 획 끝을 둥글게 눌러 모든 글자가 같은 무게로 앉도록 맞췄다.'],
+     html:"<div class=\"gy gy-set\"><span>가</span><span>각</span><span>간</span><span>갇</span><span>갈</span><span>감</span><span>강</span><span>거</span><span>걱</span><span>건</span><span>걷</span><span>겠</span><span>고</span><span>곡</span><span>곳</span><span>공</span><span>과</span><span>구</span><span>그</span><span>기</span><span>까</span><span>나</span><span>낯</span><span>노</span><span>는</span><span>다</span><span>담</span><span>대</span><span>도</span><span>듯</span><span>디</span><span>뛰</span><span>락</span><span>랬</span><span>러</span><span>려</span><span>르</span><span>를</span><span>마</span><span>만</span><span>매</span><span>면</span><span>벼</span><span>보</span><span>상</span><span>서</span><span>선</span><span>싶</span><span>않</span><span>양</span><span>어</span><span>에</span><span>오</span><span>옥</span><span>으</span><span>을</span><span>이</span><span>일</span><span>자</span><span>잘</span><span>절</span><span>좋</span><span>죽</span><span>지</span></div>", imgs:[]},
+    {label:'구성', title:'같은 높이, 같은 무게',
+     text:['같은 자음에 모음이 붙으면 자음 크기는 같게 두고 모음 길이로 리듬을 만든다. 받침을 더해도 무게중심이 흔들리지 않게, 자음이 달라져도 같은 높이 안에 들어오도록 맞췄다.'],
+     html:"<div class=\"gy-parts\"><div class=\"gy-col\"><p class=\"gy-k\">모음</p><div class=\"gy-ex\"><small>ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ</small><b class=\"gy\">가거고구그기</b></div><div class=\"gy-ex\"><small>ㅏ ㅗ</small><b class=\"gy\">나노</b></div><div class=\"gy-ex\"><small>ㅏ ㅗ ㅣ</small><b class=\"gy\">다도디</b></div></div><div class=\"gy-col\"><p class=\"gy-k\">받침</p><div class=\"gy-ex\"><small>ㄱ ㄴ ㄷ ㄹ ㅁ ㅇ</small><b class=\"gy\">가각간갇갈감강</b></div><div class=\"gy-ex\"><small>ㅓ + 받침</small><b class=\"gy\">거걱건걷</b></div><div class=\"gy-ex\"><small>ㅗ + 받침</small><b class=\"gy\">고곡곳공</b></div></div><div class=\"gy-col\"><p class=\"gy-k\">자음 · 복합</p><div class=\"gy-ex\"><small>쌍자음</small><b class=\"gy\">까뛰</b></div><div class=\"gy-ex\"><small>겹모음</small><b class=\"gy\">과뛰</b></div><div class=\"gy-ex\"><small>복합</small><b class=\"gy\">않싶랬겠</b></div></div></div>", imgs:[]},
+    {label:'구조', title:'1000 칸을 거의 채우는 글자',
+     text:['모든 글자는 폭 1000의 같은 칸에 앉는다. 글자는 칸을 거의 채우고, 좌우 여백은 아주 얇다. 수치는 그려진 한글 64자의 평균이다.'],
+     facts:[['폭','평균 867 / 1000','장평 약 87%'],['상단 · 하단','751 · −148',''],['좌 · 우 여백','61 · 73','']],
+     html:"<div class=\"gy-metric\"><svg viewBox=\"-260 -930 1560 1180\" role=\"img\" aria-label=\"강 글자 구조 가이드\"><g stroke=\"var(--line)\" stroke-width=\"3\" fill=\"none\"><path d=\"M-260 -750H1300M-260 0H1300M-260 148H1300\" stroke-dasharray=\"14 10\"/><path d=\"M0 -930V250M1000 -930V250\"/></g><text class=\"gy\" x=\"0\" y=\"0\" font-size=\"1000\" fill=\"currentColor\">강</text><g fill=\"var(--dim)\" font-size=\"34\"><text x=\"1010\" y=\"-765\">평균 상단 750</text><text x=\"1010\" y=\"-15\">기준선 0</text><text x=\"1010\" y=\"135\">평균 하단 −148</text><text x=\"0\" y=\"-890\">0</text><text x=\"1000\" y=\"-890\" text-anchor=\"end\">1000 (advance)</text></g></svg></div>", imgs:[]},
+    {label:'크기', title:'크게도, 작게도',
+     text:['큰 크기에서는 개성이, 작은 크기에서도 획이 뭉치지 않는지 확인했다.'],
+     html:"<div class=\"gy-size\"><div><span>120px</span><p class=\"gy\" style=\"font-size:120px\">고양이 담벼락</p></div><div><span>80px</span><p class=\"gy\" style=\"font-size:80px\">고양이는 매일 어디서 잘까</p></div><div><span>52px</span><p class=\"gy\" style=\"font-size:52px\">고양이가 옥상과 담벼락을 마구 뛰어오르듯</p></div><div><span>34px</span><p class=\"gy\" style=\"font-size:34px\">낯선 상대를 만나면 절대 기죽지 않고 노려보듯 나도 그러고 싶다</p></div><div><span>22px</span><p class=\"gy\" style=\"font-size:22px\">고양이는 매일 어디서 잘까 고양이가 자는 곳에서 나도 자고싶다 고양이가 옥상과 담벼락을 마구 뛰어오르듯 나도 그랬으면 좋겠다</p></div><div><span>14px</span><p class=\"gy\" style=\"font-size:14px\">고양이는 매일 어디서 잘까 고양이가 자는 곳에서 나도 자고싶다 고양이가 옥상과 담벼락을 마구 뛰어오르듯 나도 그랬으면 좋겠다</p></div></div>", imgs:[]},
+    {label:'활용', title:'무게가 정하는 어조',
+     text:['책 속 세 대목에 같은 크기로 적용했다. 서체의 무게가 문장의 어조를 결정한다.'],
+     html:"<div class=\"gy-text\"><p class=\"gy\">고양이는 매일\n어디서 잘까\n고양이가 자는\n곳에서\n나도 자고싶다</p><p class=\"gy\">고양이가 옥상과\n담벼락을 마구\n뛰어오르듯\n나도 그랬으면\n좋겠다</p><p class=\"gy\">낯선 상대를\n만나면\n절대 기죽지 않고\n노려보듯\n나도 그러고 싶다</p></div><p class=\"gy-cite\">최진영, 『당신 옆을 스쳐간 그 소녀의 이름은』 88–89쪽 (밀리의 서재 기준)</p>", imgs:[]}
+  ],
+  credit:[['서체 디자인','이채민']]
 }];
 
 /* 명함 뒷면 표정 143개 (13줄 × 11개, 줄마다 눈은 같고 입만 바뀜) */
@@ -569,7 +604,7 @@ const processSection=p=>`<section class="pad process"><div class="grid" style="m
   </div></details>`}).join('')}
 </section>`;
 
-const CATS=['편집','브랜딩','UX/UI','그래픽'];let curCat='전체';
+const CATS=['편집','브랜딩','UX/UI','그래픽','타이포그래피'];let curCat='전체';
 function home(){
   return `<section class="work pad">
     <table class="index">
