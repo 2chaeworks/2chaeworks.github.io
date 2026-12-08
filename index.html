@@ -118,6 +118,7 @@ p{margin:0 0 1em;max-width:36em}
 .mx{margin-top:40px}.mx svg{width:100%;height:auto;display:block;max-width:900px}
 @media(max-width:760px){.mx{overflow-x:auto}.mx svg{min-width:640px}.facts{grid-template-columns:minmax(0,1fr)}.tbl{font-size:13px;min-width:520px}}
 .sw{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}.sw i{display:block;aspect-ratio:1/1;border:1px solid var(--line)}.sw b,.sw span{display:block;font-size:12px;font-weight:var(--w);margin-top:8px}.sw span{color:var(--dim);margin-top:2px}@media(max-width:760px){.sw{grid-template-columns:repeat(3,1fr)}}
+.by{font-size:12px;color:var(--dim);margin:8px 0 0}
 .simplehero .body{grid-column:3 / 8}.simplehero .side{grid-column:8 / -1}@media(max-width:760px){.simplehero .body,.simplehero .side{grid-column:1 / -1}}
 .simplehero .side .caseimg{display:block;width:100%}.simplehero .side img{width:100%}.lead{margin-bottom:18px}.simplehero dl{margin-top:28px}
 .case figure{margin:0}.case figcaption{margin-top:10px;font-size:12px}.case figcaption b{display:block;font-weight:var(--w);color:var(--ac)}
@@ -366,7 +367,7 @@ const PROJECTS=[{
   hero:{src:'img/pickle/hero.webp', ratio:'2400/1500', alt:'Pickle! 화면'},
   lead:'‘선택과부하’를 해결하는 초개인화 일정 네비게이팅 앱.',
   intro:['AI 기반 개인화가 강조될수록 선택지는 오히려 늘어나고, 사람들은 과도한 선택 앞에서 결정을 미룬다. Pickle은 사용자 데이터를 학습해 정제된 정보와 일정을 먼저 제안하는 초개인화 일정 네비게이터다.'],
-  info:[['참여','3인 팀 프로젝트'],['역할','기획 60% · UI 100% · 프로토타입 100%'],['기간','2025.06'],['분류','브랜딩 · 앱 디자인'],['프로그램','Illustrator, Figma']],
+  info:[['참여','3인 팀 프로젝트'],['기획 60%','문제 정의 · 서비스 기획 · 유저 플로우 설계'],['UI 100%','온보딩 · 캘린더 · 알림 · AI 대화 · 설정'],['Proto 100%','Figma 인터랙션 설계 및 프로토타입 전체'],['기간','2025.06'],['분류','브랜딩 · 앱 디자인'],['프로그램','Illustrator, Figma']],
   sections:[
     {label:'리서치', title:'왜 지금, 선택과부하인가',
      text:['소비자 73%가 “선택지가 너무 많아 압도된다”고 답했고, 그중 74%는 결국 결정 자체를 포기했다(Accenture, Consumer Pulse Survey 2024). OTT 이용자는 무엇을 볼지 고르는 데 평균 7.4분을 쓰고, 그래도 못 정하면 21%가 시청을 포기했다(Nielsen, Total Audience Report 2019).',
@@ -380,35 +381,35 @@ const PROJECTS=[{
      text:['오이 피클의 산미 있는 상큼함, 말랑한 질감, 작고 둥근 형태에서 디자인 언어를 추출했다. 오이를 닮은 타입으로 서비스 로고를, 피클 단면에서 심볼형 앱 로고를, 사용자의 일정을 서포트하는 캐릭터 ‘피키’를 만들었다.',
            '메인 컬러 Pickle Green을 중심으로 네 가지 서브 컬러가 일정 카테고리를 구분하고, 타이포그래피는 Pretendard로 통일했다.'],
      imgs:[{src:'img/pickle/brand-wordmark.webp',ratio:'1/1',label:'서비스 로고'},{src:'img/pickle/brand-symbol.webp',ratio:'1/1',label:'앱 로고'},{src:'img/pickle/brand-piki.webp',ratio:'1/1',label:'캐릭터 피키'}]},
-    {label:'① 시작 · 온보딩', title:'취향과 생활 패턴을 모으는 진입',
+    {label:'① 시작 · 온보딩', title:'취향과 생활 패턴을 모으는 진입', by:'온보딩 UI · 이채민',
      text:['소개 네 장으로 서비스를 보여준 뒤, 피키가 “궁금해요”라며 질문을 시작한다. 직업·활동 시간대·알림 유형, 관심 분야와 목표, 일정 관리 스타일을 세 단계로 나눠 한 화면의 부담을 줄였다.',
            '선택지는 모두 칩과 큰 버튼으로 만들어, 입력하지 않고 고르기만 해도 다음으로 넘어갈 수 있게 했다.'],
      strip:true, imgs:[{src:'img/pickle/a01.webp',ratio:'720/1561',label:'스플래시'},{src:'img/pickle/a02.webp',ratio:'720/1561',label:'소개 · 당신만의 Pick'},{src:'img/pickle/a03.webp',ratio:'720/1561',label:'소개 · 검색보다 쉬운 선택'},{src:'img/pickle/a04.webp',ratio:'720/1561',label:'소개 · 보이스 대화'},{src:'img/pickle/a05.webp',ratio:'720/1561',label:'소개 · 나만의 홈'},{src:'img/pickle/a06.webp',ratio:'720/1561',label:'로그인'},{src:'img/pickle/a07.webp',ratio:'720/1561',label:'온보딩 시작'},{src:'img/pickle/a08.webp',ratio:'720/1561',label:'질문 · 직업 · 시간대 · 알림'},{src:'img/pickle/a09.webp',ratio:'720/1561',label:'질문 · 관심 분야 · 목표'},{src:'img/pickle/a10.webp',ratio:'720/1561',label:'질문 · 일정 관리 스타일'},{src:'img/pickle/a11.webp',ratio:'720/1561',label:'완료'}]},
-    {label:'② 홈 · 피키', title:'오늘의 가장 중요한 일정이 먼저',
+    {label:'② 홈 · 피키', title:'오늘의 가장 중요한 일정이 먼저', by:'AI 대화 · 알림 UI · 이채민 / 홈 UI · 팀원',
      text:['홈 상단에 오늘의 가장 중요한 일정을 풀카드로 노출해 첫 화면에서 핵심 정보를 바로 알 수 있게 했다. 카드를 넘기면 식사 다음의 이동 경로처럼 이어지는 일정이 나온다. 아래에는 추천 관심사를 그리드 카드로 가볍게 배치했다.',
            '가운데 피키 버튼을 누르면 “무엇을 도와드릴까요?”가 뜨고, 말하거나 검색해서 일정을 바로 추가할 수 있다. 알림은 전체·안 읽음·피키 Chat·일정·추천 필터로 나눴다.'],
      strip:true, imgs:[{src:'img/pickle/b01.webp',ratio:'720/2313',label:'홈 · 오늘의 일정'},{src:'img/pickle/b02.webp',ratio:'720/2313',label:'홈 · 이동 경로 카드'},{src:'img/pickle/b03.webp',ratio:'720/1559',label:'피키 호출'},{src:'img/pickle/b04.webp',ratio:'720/1559',label:'일정 추가'},{src:'img/pickle/b05.webp',ratio:'720/1561',label:'알림'}]},
-    {label:'③ 캘린더', title:'페이지를 넘기지 않고 하루를 본다',
+    {label:'③ 캘린더', title:'페이지를 넘기지 않고 하루를 본다', by:'UI · 이채민',
      text:['주간 캘린더에서 날짜를 누르면 그날 일정이 아래로 펼쳐져 맥락이 유지된다. 일정은 데이트·업무·취미·기타 카테고리별 컬러 바로 구분하고, 월간 보기에서는 점으로 하루의 일정 구성을 보여준다.',
            '일정 상세에는 피키가 그 일정에 맞춘 팁을 붙여준다.'],
      strip:true, imgs:[{src:'img/pickle/c01.webp',ratio:'720/1875',label:'캘린더 · 주간'},{src:'img/pickle/c02.webp',ratio:'720/2569',label:'캘린더 · 월간'},{src:'img/pickle/c03.webp',ratio:'720/1561',label:'일정 상세 · Piki’s Tip'},{src:'img/pickle/c04.webp',ratio:'720/1561',label:'일정 수정'},{src:'img/pickle/c05.webp',ratio:'720/1561',label:'날짜 변경'},{src:'img/pickle/c06.webp',ratio:'720/1561',label:'일정 추가'}]},
-    {label:'④ 관심사', title:'관심사가 피드가 된다',
+    {label:'④ 관심사', title:'관심사가 피드가 된다', by:'설정 · 관심사 수정 UI · 이채민 / 관심사 상세 UI · 팀원',
      text:['설정의 관심사 수정에서 분류를 편집하거나 추천 관심사를 추가하면 홈 피드에 반영된다. 관심사 상세는 탭으로 나눠, 야구 경기 하나도 순위 변화·주요 활약·공격 흐름·투수진·총평으로 골라 읽을 수 있게 했다.'],
      strip:true, imgs:[{src:'img/pickle/d01.webp',ratio:'720/1561',label:'설정'},{src:'img/pickle/d02.webp',ratio:'720/1561',label:'관심사 분류'},{src:'img/pickle/d03.webp',ratio:'720/1561',label:'관심사 편집'},{src:'img/pickle/d04.webp',ratio:'720/1561',label:'관심사 추가 · 추천'},{src:'img/pickle/d05.webp',ratio:'720/1561',label:'관심사 상세 · 순위 변화'},{src:'img/pickle/d06.webp',ratio:'720/1561',label:'주요 활약'},{src:'img/pickle/d07.webp',ratio:'720/1561',label:'공격 흐름'},{src:'img/pickle/d08.webp',ratio:'720/1561',label:'투수진'},{src:'img/pickle/d09.webp',ratio:'720/1561',label:'총평'}]},
-    {label:'⑤ 식당', title:'고르는 대신 골라주기',
+    {label:'⑤ 식당', title:'고르는 대신 골라주기', by:'UI · 팀원 / 프로토타입 · 이채민',
      text:['원하는 조건을 말하면 피키가 식당을 골라준다. 영업 상태·거리·음식 종류·목적으로 조건을 좁힐 수 있고, 결과는 실시간 상황·정보·메뉴·지도 탭으로 정리했다. 실시간 상황에는 웨이팅과 거리, 그리고 예약·주차 같은 팁을 함께 보여준다.'],
      strip:true, imgs:[{src:'img/pickle/e01.webp',ratio:'720/1561',label:'식당 · 검색 중'},{src:'img/pickle/e02.webp',ratio:'720/1561',label:'식당 · 조건 필터'},{src:'img/pickle/e03.webp',ratio:'720/1561',label:'실시간 상황 · Piki’s Tip'},{src:'img/pickle/e04.webp',ratio:'720/1561',label:'정보'},{src:'img/pickle/e05.webp',ratio:'720/1561',label:'메뉴'},{src:'img/pickle/e06.webp',ratio:'720/1561',label:'지도'}]},
-    {label:'⑥ 이동 경로', title:'일정과 일정 사이의 이동까지',
+    {label:'⑥ 이동 경로', title:'일정과 일정 사이의 이동까지', by:'UI · 팀원 / 프로토타입 · 이채민',
      text:['하루의 일정을 순서대로 이은 경로를 지도와 타임라인으로 보여준다. 경로 재탐색에서 이동 수단을 고르면 수단마다 다른 스타일 옵션(최단시간·안 막히는·산책하기 좋은 등)이 나온다.'],
      strip:true, imgs:[{src:'img/pickle/f01.webp',ratio:'720/1840',label:'이동 경로'},{src:'img/pickle/f02.webp',ratio:'720/1561',label:'경로 재탐색'},{src:'img/pickle/f03.webp',ratio:'720/1561',label:'경유지 추가'},{src:'img/pickle/f04.webp',ratio:'720/1561',label:'자차'},{src:'img/pickle/f05.webp',ratio:'720/1561',label:'도보'},{src:'img/pickle/f06.webp',ratio:'720/1561',label:'버스'}]},
-    {label:'⑦ 옷', title:'내 옷장에서 고르는 오늘의 코디',
+    {label:'⑦ 옷', title:'내 옷장에서 고르는 오늘의 코디', by:'UI · 팀원 / 프로토타입 · 이채민',
      text:['내 옷장에 등록한 옷으로 오늘의 코디를 추천한다. 마음에 들지 않는 아이템만 골라 다른 옷이나 비슷한 옷을 다시 추천받을 수 있다.'],
      strip:true, imgs:[{src:'img/pickle/g01.webp',ratio:'720/1561',label:'내 옷장'},{src:'img/pickle/g02.webp',ratio:'720/1561',label:'옷 상세'},{src:'img/pickle/g03.webp',ratio:'720/1561',label:'오늘의 추천 코디'},{src:'img/pickle/g04.webp',ratio:'720/1561',label:'다른 옷 추천받기'}]},
     {label:'회고', title:'더 가볍고 더 나답게',
      text:['선택과부하를 해결하는 앱을 직접 기획하고 UI를 설계하며, 단순한 기능 구현이 아니라 사용자의 인지 부하를 줄이는 디자인 판단을 반복적으로 훈련했다. 화면의 인터랙션을 일관된 플로우로 연결하며 전체 경험을 설계하는 시각을 기를 수 있었다.'],
      imgs:[]}
   ],
-  credit:[['기획','팀 (이채민 60%)'],['UI 디자인 · 프로토타입','이채민']]
+  credit:[['기획','팀 (이채민 60%)'],['UI 디자인','이채민 (온보딩 · 캘린더 · 알림 · AI 대화 · 설정), 팀원 (홈 · 관심사 상세 · 식당 · 이동 경로 · 옷)'],['프로토타입','이채민']]
 },{
   id:'creus', no:'04', title:'CREUS', en:'AI Content OS', year:'2026', field:'브랜드 아이덴티티', tags:['브랜딩'], type:'simple', thumb:null, bracket:'none',
   hero:{src:'img/creus/logo-dark-glow.webp', ratio:'1600/602', alt:'CREUS 로고'},
@@ -569,7 +570,7 @@ function projectSimple(p){
     <div class="body">${p.lead?`<p class="big lead">${esc(p.lead)}</p>`:''}${p.intro.map(t=>`<p>${esc(t)}</p>`).join('')}${dl(p.info)}</div>
     <div class="side">${p.hero.src?`<button class="zoomable caseimg" type="button" data-lb='${esc(JSON.stringify([[p.hero.src]]))}' aria-label="${esc(p.hero.alt)} 크게 보기"><img src="${esc(p.hero.src)}" alt="${esc(p.hero.alt)}" style="aspect-ratio:${p.hero.ratio}"></button>`:slot({ratio:p.hero.ratio,label:p.hero.alt})}</div></div></section>
   ${p.sections.map(sec=>`<section class="pad"${sec.title?'':' style="padding-top:0"'}>${sec.title?`<div class="grid" style="margin-bottom:32px"><div class="label">${esc(sec.label)}</div>
-    <div class="body"><h2 class="big">${esc(sec.title)}</h2>${sec.text.map(t=>`<p style="white-space:pre-line">${esc(t)}</p>`).join('')}</div></div>`:''}
+    <div class="body"><h2 class="big">${esc(sec.title)}</h2>${sec.by?`<p class="by">${esc(sec.by)}</p>`:''}${sec.text.map(t=>`<p style="white-space:pre-line">${esc(t)}</p>`).join('')}</div></div>`:''}
     ${sec.facts?`<div class="facts">${sec.facts.map(([t,b,d,src])=>`<div><span>${esc(t)}</span><b>${esc(b)}</b>${d?`<p>${esc(d)}</p>`:''}${src?`<small>출처 · ${esc(src)}</small>`:''}</div>`).join('')}</div>`:''}
     ${sec.table?`<div class="tblwrap"><table class="tbl"><thead><tr>${sec.table[0].map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${sec.table.slice(1).map(r=>`<tr class="${r[1]==='CREUS'?'me':''}">${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:''}
     ${sec.html||''}
