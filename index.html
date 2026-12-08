@@ -100,6 +100,8 @@ p{margin:0 0 1em;max-width:36em}
 @media(max-width:760px){.scale figcaption .dim{display:none}}
 /* 예시 네 개를 같은 높이로: 가로 폭을 각 이미지 비율만큼 나눠 가짐 */
 .case{display:flex;gap:var(--gap);align-items:flex-start}
+.simplehero .body{grid-column:3 / 8}.simplehero .side{grid-column:8 / -1}@media(max-width:760px){.simplehero .body,.simplehero .side{grid-column:1 / -1}}
+.simplehero .side .caseimg{display:block;width:100%}.simplehero .side img{width:100%}.lead{margin-bottom:18px}.simplehero dl{margin-top:28px}
 .case figure{margin:0}.case figcaption{margin-top:10px;font-size:12px}.case figcaption b{display:block;font-weight:var(--w);color:var(--ac)}
 @media(max-width:760px){.case{overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:8px}.case figure{flex:none!important;scroll-snap-align:start}.case .caseimg{height:300px}.case .caseimg img{height:100%;width:auto}}
 .steps{list-style:none;margin:0;padding:0}
@@ -315,6 +317,24 @@ const PROJECTS=[{
     '만들면서 생각이 바뀐 지점도 있다. 처음에는 같은 내용을 다른 형식에 담으면 인상이 조금 달라지는 정도일 것이라고 생각했다. 실험하려던 결과를 실제로 나란히 놓고 보니, 형식이 붙들고 있는 것은 예상보다 훨씬 많았다. 글을 읽기 전부터 판형과 조판이 그 글을 어떤 태도로 대할지 먼저 정하고 있었다.',
     '《권위적인 책》에서 넘어오며 권위라는 주제는 내려놓았지만, 형식이 태도를 바꾼다는 생각은 끝까지 붙들었다. 다음에는 이 생각을 반대 방향으로 밀어보고 싶다. 누가 봐도 그 형식인데 완전히 파괴된 매체, 형식을 지키는 대신 무너뜨렸을 때 무엇이 남는지 보는 작업이다. 1학기에 멈춰 둔 《권위적인 책》도 끝까지 완성해보고 싶다.'],
   credit:[['기획·글·편집·디자인','이채민'],['지도교수','최슬기']]
+},{
+  /* 가벼운 공통 틀(type:'simple'): 첫 화면 → 개요 → 섹션(글+이미지) → 크레딧.
+     이미지는 기존 PDF 포트폴리오 화면에서 잘라 씀(2026.12.08). 원본 받으면 img/mist/ 파일만 교체 */
+  id:'mist', no:'02', title:'살의 안개', en:'Mist of the Flesh', year:'2026', field:'포스터 · 전시 그래픽', type:'simple', thumb:null,
+  hero:{src:'img/mist/poster.webp', ratio:'642/908', alt:'살의 안개 포스터'},
+  lead:'그림 위를 떠도는 안개처럼, 손으로 쓴 제목이 화면을 흐릿하게 덮는다.',
+  intro:['화가 황 호의 개인전 〈살의 안개〉 포스터와 배너를 디자인했다.'],
+  info:[['클라이언트','황 호 / Combine Works Art Space'],['기간','2026.08'],['범위','포스터, 배너 2종'],['전시','2026.08.12 – 08.29, Combine Works Gallery'],['프로그램','InDesign']],
+  sections:[
+    {label:'타이틀', title:'그림과 겹쳐 흐르는 손글씨',
+     text:['영문 타이틀을 반투명한 분필 질감의 손글씨로 써서 ‘안개’를 시각화했다. 레터링이 그림을 가리지 않고 겹쳐 흐르며, 작품과 타이포그래피가 한 화면 안에서 섞인다.',
+           '한글 제목은 세로 중앙축에 얇게 세워, 흐르는 손글씨와 대비되는 정적인 기준선 역할을 한다.'],
+     imgs:[{src:'img/mist/painting.webp',ratio:'393/494',label:'원화'},{src:'img/mist/poster.webp',ratio:'642/908',label:'포스터'}]},
+    {label:'확장', title:'배너',
+     text:['아웃사이드 배너와 스탠드 배너를 제작하였다.'],
+     imgs:[{src:'img/mist/banner-stand.webp',ratio:'351/878',label:'배너'},{src:'img/mist/banner-outside.webp',ratio:'628/879',label:'배너'}]}
+  ],
+  credit:[['디자인','이채민'],['작품','황 호']]
 }];
 
 /* 명함 뒷면 표정 143개 (13줄 × 11개, 줄마다 눈은 같고 입만 바뀜) */
@@ -403,6 +423,25 @@ function project(p){
     <div class="next"><a href="#work">← Work</a><a href="#about">About</a></div></section>`;
 }
 
+/* 가벼운 공통 틀 */
+const rowImgs=imgs=>{const all=imgs.map(x=>[x.src]);
+  return `<div class="case">${imgs.map((x,i)=>{const [w,h]=x.ratio.split('/').map(Number);
+    return `<figure style="flex:${(w/h).toFixed(3)} 1 0"><button class="zoomable caseimg" type="button" data-lb='${esc(JSON.stringify(all))}' data-start="${i}" aria-label="${esc(x.label)} 크게 보기"><img src="${esc(x.src)}" alt="${esc(x.label)}" loading="lazy" style="aspect-ratio:${x.ratio}"></button>${x.label?`<figcaption>${esc(x.label)}</figcaption>`:''}</figure>`}).join('')}</div>`};
+function projectSimple(p){
+  return `<section class="pad hero">
+    <p class="dim">${esc(p.no)} · ${esc(p.year)} · ${esc(p.field)}</p>
+    <h1 class="big">〈${esc(p.title)}〉</h1>${p.en?`<p class="dim">${esc(p.en)}</p>`:''}
+  </section>
+  <section class="pad"><div class="grid simplehero"><div class="label">개요</div>
+    <div class="body">${p.lead?`<p class="big lead">${esc(p.lead)}</p>`:''}${p.intro.map(t=>`<p>${esc(t)}</p>`).join('')}${dl(p.info)}</div>
+    <div class="side"><button class="zoomable caseimg" type="button" data-lb='${esc(JSON.stringify([[p.hero.src]]))}' aria-label="${esc(p.hero.alt)} 크게 보기"><img src="${esc(p.hero.src)}" alt="${esc(p.hero.alt)}" style="aspect-ratio:${p.hero.ratio}"></button></div></div></section>
+  ${p.sections.map(sec=>`<section class="pad"><div class="grid" style="margin-bottom:32px"><div class="label">${esc(sec.label)}</div>
+    <div class="body"><h2 class="big">${esc(sec.title)}</h2>${sec.text.map(t=>`<p>${esc(t)}</p>`).join('')}</div></div>
+    ${rowImgs(sec.imgs)}</section>`).join('')}
+  <section class="pad"><div class="grid"><div class="label">크레딧</div><div class="body">${dl(p.credit)}</div></div>
+    <div class="next"><a href="#work">← Work</a><a href="#about">About</a></div></section>`;
+}
+
 function about(){
   const block=(label,rows)=>`<div class="grid ab"><div class="label">${label}</div><div class="wide">${steps(rows)}</div></div>`;
   return `<section class="pad"><div class="grid ab"><div class="label">About</div><div class="wide">
@@ -428,7 +467,7 @@ function route(){
   const h=location.hash.slice(1)||'work';
   const p=PROJECTS.find(x=>x.id===h);
   const view=p?'project':(h==='about'||h==='contact')?h:'work';
-  app.innerHTML=p?project(p):view==='about'?about():view==='contact'?contact():home();
+  app.innerHTML=p?(p.type==='simple'?projectSimple(p):project(p)):view==='about'?about():view==='contact'?contact():home();
   if(p)initViewers(p);
   const [theme]=THEME[view];document.body.dataset.theme=theme;document.body.dataset.view=view;curView=view;setFace();
   document.querySelectorAll('nav a[data-v]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===(p?'work':view)));
