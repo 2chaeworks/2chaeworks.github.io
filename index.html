@@ -128,6 +128,13 @@ p{margin:0 0 1em;max-width:36em}
 .gy-text{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}.gy-text p{margin:0;border-top:1px solid var(--line);padding-top:20px;white-space:pre-line;font-size:clamp(24px,2.6vw,38px);line-height:1.35}
 .gy-cite{color:var(--dim);font-size:12px;margin:24px 0 0}
 @media(max-width:760px){.gy-set{grid-template-columns:repeat(8,minmax(0,1fr))}.gy-parts,.gy-text{grid-template-columns:minmax(0,1fr)}.gy-size>div{grid-template-columns:3.4em 1fr}}
+.pk-ia{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--gap)}.pk-ia>div{border-top:1px solid var(--line);padding-top:14px}.pk-ia>div.on{border-top-color:var(--ink)}
+.pk-ia b{display:block;font-weight:var(--w);font-size:16px;margin-bottom:10px}.pk-ia ul{list-style:none;margin:0;padding:0}.pk-ia li{padding:6px 0;border-top:1px dashed var(--line);font-size:13px;color:var(--dim)}
+.pk-ia2{display:flex;flex-wrap:wrap;gap:8px 28px;border-top:1px solid var(--line);margin-top:28px;padding-top:14px;font-size:13px}.pk-ia2 b{font-weight:var(--w);width:100%}.pk-ia2 span{color:var(--dim)}
+.pk-flow{display:flex;flex-direction:column;gap:30px}.pk-lane{display:grid;grid-template-columns:9em 1fr;gap:var(--gap);border-top:1px solid var(--line);padding-top:16px}.pk-lane>p{margin:0;color:var(--dim)}
+.pk-lane>div{display:flex;align-items:flex-start;gap:10px;overflow-x:auto;padding-bottom:6px}.pk-lane figure{margin:0;flex:none;width:92px}.pk-lane img{display:block;width:92px;aspect-ratio:720/1561;object-fit:cover;object-position:top;border-radius:10px}
+.pk-lane figcaption{font-size:11px;color:var(--dim);margin-top:6px;line-height:1.35}.pk-ar{font-style:normal;color:var(--dim);align-self:center;margin-top:-20px}
+@media(max-width:760px){.pk-ia{grid-template-columns:1fr 1fr}.pk-lane{grid-template-columns:1fr}}
 .by{font-size:12px;color:var(--dim);margin:8px 0 0}
 .simplehero .body{grid-column:3 / 8}.simplehero .side{grid-column:8 / -1}@media(max-width:760px){.simplehero .body,.simplehero .side{grid-column:1 / -1}}
 .simplehero .side .caseimg{display:block;width:100%}.simplehero .side img{width:100%}.lead{margin-bottom:18px}.simplehero dl{margin-top:28px}
@@ -436,12 +443,21 @@ const PROJECTS=[{
      text:['핵심 사용자는 바쁜 일상에서 매 순간 최적의 선택을 원하지만, 과도한 정보에 지쳐 결정을 미루는 사람이다. 반복적인 선택 상황(식사·이동·루틴)에서 피로를 크게 느끼며, AI가 먼저 제안해주는 서비스를 선호한다.',
            '앱 실행 → 온보딩 → 홈 피드 / 캘린더 → 날짜 선택 → 일정 추가·수정 / AI 피키 → 음성 명령 → 즉시 반영 / 알림창 → 필터 탭 → 상세 확인'],
      imgs:[]},
+    {label:'정보 구조', title:'다섯 개의 탭, 가운데 피키',
+     text:['하단 탭은 홈 · 캘린더 · 피키 · 알림 · 설정 다섯 개다. 피키 버튼은 어느 화면에서든 탭 바 가운데 같은 자리에 있다.'],
+     html:"<div class=\"pk-ia\"><div class=\"\"><b>홈</b><ul><li>오늘의 일정 풀카드</li><li>이어지는 일정 카드</li><li>추천 관심사 → 관심사 상세</li></ul></div><div class=\"\"><b>캘린더</b><ul><li>주간 · 월간</li><li>일정 상세 · Piki’s Tip</li><li>일정 수정 · 날짜 변경</li><li>일정 추가</li></ul></div><div class=\"on\"><b>피키</b><ul><li>호출</li><li>말하기 · 검색</li><li>일정 추가</li></ul></div><div class=\"\"><b>알림</b><ul><li>전체 · 안 읽음 · 피키 Chat · 일정 · 추천 필터</li></ul></div><div class=\"\"><b>설정</b><ul><li>프로필 관리</li><li>관심사 수정 → 분류 · 편집 · 추가</li><li>알림 · 음성 대화 · 테마 설정</li><li>데이터 백업 / 앱 초기화</li><li>문의하기 · 만든이들 · 로그아웃</li></ul></div></div><div class=\"pk-ia2\"><b>추천 화면</b><span>식당 · 조건 필터, 실시간 상황 · 정보 · 메뉴 · 지도</span><span>이동 경로 · 재탐색, 경유지, 수단별 스타일</span><span>옷 · 내 옷장, 추천 코디, 다른 옷 추천</span></div>", imgs:[]},
+    {label:'유저 플로우', title:'자주 쓰는 네 가지 길',
+     text:['처음 시작부터 일정 추가, 수정, 관심사 설정까지 실제 화면 순서로 정리했다.'],
+     html:"<div class=\"pk-flow\"><div class=\"pk-lane\"><p>처음 시작</p><div><figure><img src=\"img/pickle/a01.webp\" alt=\"스플래시\" loading=\"lazy\"><figcaption>스플래시</figcaption></figure><i class=\"pk-ar\">→</i><figure><img src=\"img/pickle/a02.webp\" alt=\"소개 4장\" loading=\"lazy\"><figcaption>소개 4장</figcaption></figure><i class=\"pk-ar\">→</i><figure><img src=\"img/pickle/a06.webp\" alt=\"로그인\" loading=\"lazy\"><figcaption>로그인</figcaption></figure><i class=\"pk-ar\">→</i><figure><img src=\"img/pickle/a08.webp\" alt=\"질문 1\" loading=\"lazy\"><figcaption>질문 1</figcaption></figure><i class=\"pk-ar\">→</i><figure><img src=\"img/pickle/a09.webp\" alt=\"질문 2\" loading=\"lazy\"><figcaption>질문 2</figcaption></figure><i class=\"pk-ar\">→</i><figure><img src=\"img/pickle/a10.webp\" alt=\"질문 3\" loading=\"lazy\"><figcaption>질문 3</figcaption></figure><i class=\"pk-ar\">→</i><figure><img src=\"img/pickle/a11.webp\" alt=\"완료\" loading=\"lazy\"><figcaption>완료</figcaption></figure></div></div><div class=\"pk-lane\"><p>피키로 일정 추가</p><div><figure><img src=\"img/pickle/b01.webp\" alt=\"홈\" loading=\"lazy\"><figcaption>홈</figcaption></figure><i class=\"pk-ar\">→</i><figure><img src=\"img/pickle/b03.webp\" alt=\"피키 호출\" loading=\"lazy\"><figcaption>피키 호출</figcaption></figure><i class=\"pk-ar\">→</i><figure><img src=\"img/pickle/b04.webp\" alt=\"말하기 · 일정 추가\" loading=\"lazy\"><figcaption>말하기 · 일정 추가</figcaption></figure></div></div><div class=\"pk-lane\"><p>캘린더에서 고치기</p><div><figure><img src=\"img/pickle/c01.webp\" alt=\"주간\" loading=\"lazy\"><figcaption>주간</figcaption></figure><i class=\"pk-ar\">→</i><figure><img src=\"img/pickle/c03.webp\" alt=\"일정 상세\" loading=\"lazy\"><figcaption>일정 상세</figcaption></figure><i class=\"pk-ar\">→</i><figure><img src=\"img/pickle/c04.webp\" alt=\"일정 수정\" loading=\"lazy\"><figcaption>일정 수정</figcaption></figure><i class=\"pk-ar\">→</i><figure><img src=\"img/pickle/c05.webp\" alt=\"날짜 변경\" loading=\"lazy\"><figcaption>날짜 변경</figcaption></figure></div></div><div class=\"pk-lane\"><p>관심사를 피드로</p><div><figure><img src=\"img/pickle/d01.webp\" alt=\"설정\" loading=\"lazy\"><figcaption>설정</figcaption></figure><i class=\"pk-ar\">→</i><figure><img src=\"img/pickle/d02.webp\" alt=\"관심사 분류\" loading=\"lazy\"><figcaption>관심사 분류</figcaption></figure><i class=\"pk-ar\">→</i><figure><img src=\"img/pickle/d03.webp\" alt=\"편집\" loading=\"lazy\"><figcaption>편집</figcaption></figure><i class=\"pk-ar\">→</i><figure><img src=\"img/pickle/d04.webp\" alt=\"추가 · 추천\" loading=\"lazy\"><figcaption>추가 · 추천</figcaption></figure><i class=\"pk-ar\">→</i><figure><img src=\"img/pickle/b01.webp\" alt=\"홈 피드\" loading=\"lazy\"><figcaption>홈 피드</figcaption></figure></div></div></div>", imgs:[]},
     {label:'브랜드', title:'귀엽고 둥글게, 말랑하고 상큼하게',
      text:['오이 피클의 산미 있는 상큼함, 말랑한 질감, 작고 둥근 형태에서 디자인 언어를 추출했다. 산미는 상큼한 컬러로, 말랑함은 유동적인 형태로, 작고 둥근 모양은 귀여운 인상으로 옮겼다. 복잡한 정보를 단순하고 경쾌하게 전달하는 것이 목표다.',
            '서비스 로고는 오이를 닮은 형태의 타입으로 둥글고 유연한 분위기를 만들고, 앱 로고는 피클 단면에서 영감을 받은 심볼형으로 만들었다. 캐릭터 ‘피키’는 사용자의 일정을 서포트하는 존재다.',
            '메인 컬러 Pickle Green(#00CE83)을 중심으로 세 가지 서브 컬러가 일정 카테고리를 구분하고, 타이포그래피는 Pretendard로 통일해 한글 가독성과 UI 품질을 확보했다(26pt Bold · 20pt SemiBold · 16pt Regular · 12pt Caption).'],
      swatches:[['Main · Pickle Green','#00CE83'],['Sub1','#BCD90C'],['Sub2','#FFAAB4'],['Sub3','#957ADE'],['Black','#222222'],['Gray','#E4E4E4']],
      imgs:[{src:'img/pickle/brand-wordmark.webp',ratio:'577/384',label:'서비스 로고'},{src:'img/pickle/brand-symbol.webp',ratio:'580/384',label:'앱 로고'},{src:'img/pickle/brand-piki.webp',ratio:'580/384',label:'캐릭터 피키'}]},
+    {label:'컴포넌트', title:'반복되는 요소를 하나로',
+     text:['자주 반복되는 요소를 컴포넌트로 묶었다. 일정 카테고리(데이트 · 업무 · 취미 · 기타)는 태그와 왼쪽 컬러 바로 구분한다.'],
+     imgs:[{src:'img/pickle/components.webp',ratio:'2400/1160',label:'주요 컴포넌트'}]},
     {label:'① 시작 · 온보딩', title:'취향과 생활 패턴을 모으는 진입', by:'온보딩 UI · 이채민',
      text:['소개 네 장으로 서비스를 보여준 뒤, 피키가 “궁금해요”라며 질문을 시작한다. 직업·활동 시간대·알림 유형, 관심 분야와 목표, 일정 관리 스타일을 세 단계로 나눠 한 화면의 부담을 줄였다.',
            '선택지는 모두 칩과 큰 버튼으로 만들어, 입력하지 않고 고르기만 해도 다음으로 넘어갈 수 있게 했다.'],
@@ -466,6 +482,9 @@ const PROJECTS=[{
     {label:'⑦ 옷', title:'내 옷장에서 고르는 오늘의 코디', by:'UI · 팀원 / 프로토타입 · 이채민',
      text:['내 옷장에 등록한 옷으로 오늘의 코디를 추천한다. 마음에 들지 않는 아이템만 골라 다른 옷이나 비슷한 옷을 다시 추천받을 수 있다.'],
      strip:true, imgs:[{src:'img/pickle/g01.webp',ratio:'720/1561',label:'내 옷장'},{src:'img/pickle/g02.webp',ratio:'720/1561',label:'옷 상세'},{src:'img/pickle/g03.webp',ratio:'720/1561',label:'오늘의 추천 코디'},{src:'img/pickle/g04.webp',ratio:'720/1561',label:'다른 옷 추천받기'}]},
+    {label:'디자인 결정', title:'고르는 수고를 줄이는 결정들',
+     text:['화면마다 사용자가 고르고 판단해야 하는 순간을 찾아, 그 수고를 줄이는 쪽으로 결정했다.'],
+     table:[["상황", "결정", "화면"], ["질문이 많으면 첫 진입이 무겁다", "세 단계로 나누고, 칩과 큰 버튼으로 고르기만 해도 넘어가게", "온보딩"], ["첫 화면에서 무엇부터 볼지 고르게 된다", "오늘 가장 중요한 일정을 풀카드로 먼저 보여준다", "홈"], ["날짜를 바꿀 때마다 맥락이 끊긴다", "주간에서 날짜를 누르면 그날 일정이 아래로 펼쳐진다", "캘린더"], ["조건이 많아 식당을 고르기 어렵다", "말하면 피키가 고르고, 조건 칩으로 좁힌다", "식당"], ["코디 중 한 아이템만 마음에 안 든다", "그 아이템만 골라 다시 추천받는다", "옷"], ["기능마다 들어가는 길이 다르다", "피키 버튼을 탭 바 가운데에 고정했다", "전체"]], imgs:[]},
     {label:'회고', title:'더 가볍고 더 나답게',
      text:['선택과부하를 해결하는 앱을 직접 기획하고 UI를 설계하며, 단순한 기능 구현이 아니라 사용자의 인지 부하를 줄이는 디자인 판단을 반복적으로 훈련했다. 화면의 인터랙션을 일관된 플로우로 연결하며 전체 경험을 설계하는 시각을 기를 수 있었다.'],
      imgs:[]}
