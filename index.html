@@ -716,9 +716,12 @@ function project(p){
   ${photosSection(p)}
   ${p.retro?`<section class="pad"><div class="grid"><div class="label">회고</div><div class="body">${p.retro.map(t=>`<p>${esc(t)}</p>`).join('')}</div></div></section>`:''}
   <section class="pad"><div class="grid"><div class="label">크레딧</div><div class="body">${dl(p.photoCredit?[...p.credit,['사진',p.photoCredit]]:p.credit)}</div></div>
-    <div class="next"><a href="#work">← Work</a><a href="#about">About</a></div></section>`;
+    ${nextNav(p)}</section>`;
 }
 
+/* 작업 끝: 목록으로 · 다음 작업으로 (마지막 작업은 About) */
+const nextNav=p=>{const i=PROJECTS.indexOf(p),n=PROJECTS[i+1];
+  return `<div class="next"><a href="#work">← Work</a>${n?`<a href="#${n.id}"><span class="dim">다음</span> ${esc(n.no)} ${esc(n.title)} →</a>`:`<a href="#about">About →</a>`}</div>`};
 /* 가벼운 공통 틀 */
 const slot=x=>`<div class="slot" style="aspect-ratio:${x.ratio}"><span>이미지 대기</span><b>${esc(x.label)}</b></div>`;
 const rowImgs=(imgs,strip)=>{if(!imgs.length)return'';const real=imgs.filter(x=>x.src),all=real.map(x=>[x.src]);
@@ -742,7 +745,7 @@ function projectSimple(p){
     ${sec.swatches?`<div class="sw" style="--n:${sec.swatches.length}">${sec.swatches.map(([n,h])=>`<div><i style="background:${h}"></i><b>${esc(n)}</b><span>${h}</span></div>`).join('')}</div>`:''}
     ${(sec.rows||[sec.imgs]).map(r=>rowImgs(r,sec.strip)).join('<div style="height:24px"></div>')}</section>`).join('')}
   <section class="pad"><div class="grid"><div class="label">크레딧</div><div class="body">${dl(p.credit)}</div></div>
-    <div class="next"><a href="#work">← Work</a><a href="#about">About</a></div></section>`;
+    ${nextNav(p)}</section>`;
 }
 
 function about(){
