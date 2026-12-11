@@ -119,6 +119,9 @@ p{margin:0 0 1em;max-width:36em}
 .tbl th{text-align:left;font-weight:var(--w);color:var(--dim);padding:0 16px 10px 0;font-size:12px}
 .tbl td{padding:14px 16px 14px 0;border-top:1px solid var(--line);vertical-align:top}.tbl tbody{border-bottom:1px solid var(--line)}
 .tbl tr.me td{color:#6CD87E}
+.vwrap{margin-top:clamp(32px,5vh,56px)}.vwrap .viewer{max-width:calc(min(72vh,860px) * var(--pw) / var(--ph) * 2);margin:0 auto;aspect-ratio:auto}
+.fg-bars{display:flex;height:72px;margin-top:8px}.fg-bars i{flex:1 1 0;min-width:0}
+.fg-axis{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);margin-top:8px}.fg-cap{margin:8px 0 32px}
 .mx{margin-top:40px}.mx svg{width:100%;height:auto;display:block;max-width:900px}
 @media(max-width:760px){.mx{overflow-x:auto}.mx svg{min-width:640px}.facts{grid-template-columns:minmax(0,1fr)}.tbl{font-size:13px;min-width:520px}}
 .sw{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:16px}.sw i{display:block;aspect-ratio:3/2;border:1px solid var(--line)}.sw b,.sw span{display:block;font-size:12px;font-weight:var(--w);margin-top:8px}.sw span{color:var(--dim);margin-top:2px}@media(max-width:760px){.sw{grid-template-columns:repeat(3,1fr)}}
@@ -596,6 +599,28 @@ const PROJECTS=[{
      html:"<div class=\"gy-text\"><p class=\"gy\">고양이는 매일\n어디서 잘까\n고양이가 자는\n곳에서\n나도 자고싶다</p><p class=\"gy\">고양이가 옥상과\n담벼락을 마구\n뛰어오르듯\n나도 그랬으면\n좋겠다</p><p class=\"gy\">낯선 상대를\n만나면\n절대 기죽지 않고\n노려보듯\n나도 그러고 싶다</p></div><p class=\"gy-cite\">최진영, 『당신 옆을 스쳐간 그 소녀의 이름은』</p>", imgs:[]}
   ],
   credit:[['서체 디자인','이채민']]
+},{
+  id:'fungi', no:'06', title:'곰-팡이 프로젝트', en:'Fungi Project', year:'2025', field:'편집디자인 · 아카이빙북 (팀)', tags:['편집'], type:'simple', thumb:null, bracket:'book',
+  hero:{src:'img/fungi/001.webp', ratio:'1100/1552', alt:'곰-팡이 프로젝트 아카이빙북 표지'},
+  lead:'네 사람의 30일 기록이|곰팡이처럼 번지고 섞여 한 권의 책이 됐다.',
+  intro:['곰팡이를 매개로 시간과 기록, 감정이 쌓이고 번져가는 과정을 드러낸 팀 프로젝트다. 30일 동안 서로 다른 방식으로 기록한 네 개의 개인 작업을 단순히 붙이지 않고, 서로의 색에 물들고 변질되며 합쳐진 제3의 결과물로 만들었다.','‘곰팡-이’는 옛말 ‘곰팡’에 접미사 ‘-이’가 붙은 말이다.'],
+  info:[['수업','시각디자인워크숍 II'],['기간','3개월'],['팀','4인 (3조)'],['담당','아카이빙북 편집 (이유빈과 공동), 레터링'],['결과물','아카이빙북, 웹사이트, 포스터 · 굿즈, 전시']],
+  media:[{id:'fungibook',name:'곰-팡이 프로젝트',w:182,h:257,book:{dir:'fungi',pages:Array.from({length:120},(_,i)=>String(i+1).padStart(3,'0'))}}],
+  sections:[
+    {label:'구조', title:'네 개의 기록, 하나의 군락',
+     text:['팀원 넷은 각자 다른 방식으로 30일을 기록한 개인 프로젝트에서 출발했다. 같은 곰팡이라는 주제를 각자의 방식으로 풀고, 그 결과를 겹치고 번지게 해 하나로 합쳤다. 곰팡이의 흔한 생김새보다 번식하고 퍼지고 섞이는 특성만 빌려 왔다.'],
+     table:[['이름','곰팡이 표현','방식'],['이유빈','패턴','무엇과도 어우러지는 단순한 곰팡이 패턴'],['이채민','레터링','텍스처를 곰팡이 요소로 바꾼 단어 레터링'],['윤지예','쓰레기 그래픽','스캔한 쓰레기의 그래픽 값을 극단적으로 조정'],['천지연','캐릭터','‘곰팡이의 여정’ 이야기, 수작업과 스캐너']], imgs:[]},
+    {label:'편집', title:'넘길수록 짙어지는 곰팡이',
+     text:['곰팡이는 처음엔 잘 보이지 않다가 시간이 지나며 퍼지고 짙어진다. 그래서 앞쪽은 밝고 깨끗한 톤으로 시작해, 넘길수록 색이 서서히 탁해지고 어두워지도록 면을 배열했다.','네 사람의 스타일이 제각각이라, 이 톤의 흐름이 책 전체를 하나로 잇는 역할을 했다.'],
+     html:'<div class="fg-bars" role="img" aria-label="책 1쪽부터 120쪽까지 각 면의 평균색"><i style="background:#e4bdc7"></i><i style="background:#daa6ba"></i><i style="background:#e4bbc7"></i><i style="background:#eedee0"></i><i style="background:#eed8df"></i><i style="background:#ffffff"></i><i style="background:#fefefe"></i><i style="background:#efeeed"></i><i style="background:#eaeae9"></i><i style="background:#ffffff"></i><i style="background:#fcfcfc"></i><i style="background:#fafafa"></i><i style="background:#f3f2f0"></i><i style="background:#f8f8f8"></i><i style="background:#c5c9cb"></i><i style="background:#bfbcb3"></i><i style="background:#b5b5b6"></i><i style="background:#cfc7c5"></i><i style="background:#9da19a"></i><i style="background:#c0c0c1"></i><i style="background:#efedeb"></i><i style="background:#f7f6f6"></i><i style="background:#bd9fb2"></i><i style="background:#a8b0a8"></i><i style="background:#b4a49c"></i><i style="background:#887c75"></i><i style="background:#f8f8f8"></i><i style="background:#f8f8f8"></i><i style="background:#6d6862"></i><i style="background:#efedeb"></i><i style="background:#d8dbcf"></i><i style="background:#c3c0c0"></i><i style="background:#d9d8d3"></i><i style="background:#8b8781"></i><i style="background:#f9f9f9"></i><i style="background:#bcc2bc"></i><i style="background:#ccbfbf"></i><i style="background:#e9e4e3"></i><i style="background:#d5d0cd"></i><i style="background:#dfdee3"></i><i style="background:#d6d8dd"></i><i style="background:#e0cdd9"></i><i style="background:#e1bfd1"></i><i style="background:#bda1c4"></i><i style="background:#d7c4d4"></i><i style="background:#ebd6dc"></i><i style="background:#e7ddd9"></i><i style="background:#e0c3c5"></i><i style="background:#b39699"></i><i style="background:#ddb4bc"></i><i style="background:#debdbe"></i><i style="background:#d5beaa"></i><i style="background:#ecdbd0"></i><i style="background:#a39a96"></i><i style="background:#ddc8be"></i><i style="background:#d1ccb0"></i><i style="background:#ede8e6"></i><i style="background:#c6a292"></i><i style="background:#d6ccb0"></i><i style="background:#dce0c7"></i><i style="background:#dad2be"></i><i style="background:#60645b"></i><i style="background:#fafafa"></i><i style="background:#cfcac5"></i><i style="background:#98b9a2"></i><i style="background:#cdd0c9"></i><i style="background:#acb298"></i><i style="background:#8d9e6a"></i><i style="background:#3c5034"></i><i style="background:#8bad7c"></i><i style="background:#817f80"></i><i style="background:#a2bca9"></i><i style="background:#eaeae5"></i><i style="background:#f9f9f9"></i><i style="background:#bcc2c3"></i><i style="background:#c2ccc8"></i><i style="background:#a0bcc2"></i><i style="background:#c6cbcf"></i><i style="background:#b6bbc6"></i><i style="background:#afb0b9"></i><i style="background:#9f9aa3"></i><i style="background:#8a908f"></i><i style="background:#8f9598"></i><i style="background:#bcafa7"></i><i style="background:#d9cbd0"></i><i style="background:#bd7c93"></i><i style="background:#ae8692"></i><i style="background:#c9a7ab"></i><i style="background:#dc9db0"></i><i style="background:#dfc9c1"></i><i style="background:#d34583"></i><i style="background:#67447d"></i><i style="background:#993c72"></i><i style="background:#8a7a79"></i><i style="background:#584c4d"></i><i style="background:#726f62"></i><i style="background:#f7f7f7"></i><i style="background:#67625f"></i><i style="background:#a8a9a6"></i><i style="background:#6e6b6c"></i><i style="background:#444142"></i><i style="background:#7e7e73"></i><i style="background:#9e9a9a"></i><i style="background:#705d52"></i><i style="background:#403a3e"></i><i style="background:#78636b"></i><i style="background:#73746f"></i><i style="background:#553535"></i><i style="background:#64222c"></i><i style="background:#a79b9f"></i><i style="background:#2c3832"></i><i style="background:#2e3330"></i><i style="background:#35443b"></i><i style="background:#afb0b7"></i><i style="background:#787c81"></i><i style="background:#9c9c9d"></i><i style="background:#c5bcbc"></i><i style="background:#efeeed"></i><i style="background:#ebebea"></i><i style="background:#fefefe"></i></div><div class="fg-axis"><span>1</span><span>30</span><span>60</span><span>90</span><span>120쪽</span></div><p class="dim small fg-cap">각 면의 평균색을 책 순서대로 놓았다. 흰 칸은 글이 들어간 면이다.</p>', imgs:[{src:'img/fungi/004.webp',ratio:'1100/1552',label:'4쪽'},{src:'img/fungi/044.webp',ratio:'1100/1552',label:'44쪽'},{src:'img/fungi/058.webp',ratio:'1100/1552',label:'58쪽'},{src:'img/fungi/068.webp',ratio:'1100/1552',label:'68쪽'},{src:'img/fungi/086.webp',ratio:'1100/1552',label:'86쪽'},{src:'img/fungi/094.webp',ratio:'1100/1552',label:'94쪽'},{src:'img/fungi/104.webp',ratio:'1100/1552',label:'104쪽'},{src:'img/fungi/111.webp',ratio:'1100/1552',label:'111쪽'}]},
+    {label:'레터링', title:'단어 대신 요소로',
+     text:['30일 프로젝트에서 모은 글에서 출발했다. 곰팡이에 관한 문장으로 디자인하려 했지만 내용이 많아 단어 레터링으로 줄였다.','곰팡이는 형태와 느낌으로 먼저 다가오는 존재라고 보고, 단어가 감정처럼 보이도록 레터링에 텍스처를 입혀 그 텍스처를 곰팡이 요소로 만들었다. 단어 그대로 쓰기엔 애매해서, 결국 요소들만 떼어 내지 곳곳에 썼다.'], imgs:[]},
+    {label:'아카이빙북', title:'120면 넘겨보기',
+     text:['그래픽 사이사이에 네 사람의 인터뷰를 넣어, 작업의 배경이 이미지와 함께 읽히도록 했다.'],
+     facts:[['판형','B5','182 × 257mm'],['면수','120면',''],['용지','클래식 스티플','티엠보스 해머튼']],
+     book:'fungibook', imgs:[]}
+  ],
+  credit:[['편집','이유빈 · 이채민'],['디자인','이유빈 · 이채민 · 윤지예 · 천지연'],['웹사이트','윤지예'],['굿즈 · 포스터','천지연']]
 }];
 
 /* 명함 뒷면 표정 143개 (13줄 × 11개, 줄마다 눈은 같고 입만 바뀜) */
@@ -695,7 +720,7 @@ const rowImgs=(imgs,strip)=>{if(!imgs.length)return'';const real=imgs.filter(x=>
 function projectSimple(p){
   return `<section class="pad hero">
     <p class="dim">${esc(p.no)} · ${esc(p.year)} · ${esc(p.field)}</p>
-    <h1 class="big">${p.bracket==='none'?esc(p.title):`〈${esc(p.title)}〉`}</h1>${p.en?`<p class="dim">${esc(p.en)}</p>`:''}
+    <h1 class="big">${p.bracket==='none'?esc(p.title):p.bracket==='book'?`《${esc(p.title)}》`:`〈${esc(p.title)}〉`}</h1>${p.en?`<p class="dim">${esc(p.en)}</p>`:''}
   </section>
   <section class="pad"><div class="grid simplehero"><div class="label">개요</div>
     <div class="body">${p.lead?`<p class="big lead">${esc(p.lead).split('|').join('<br>')}</p>`:''}${p.intro.map(t=>`<p>${esc(t)}</p>`).join('')}${dl(p.info)}</div>
@@ -705,6 +730,7 @@ function projectSimple(p){
     ${sec.facts?`<div class="facts">${sec.facts.map(([t,b,d,src])=>`<div><span>${esc(t)}</span><b>${esc(b)}</b>${d?`<p>${esc(d)}</p>`:''}${src?`<small>출처 · ${esc(src)}</small>`:''}</div>`).join('')}</div>`:''}
     ${sec.table?`<div class="tblwrap"><table class="tbl"><thead><tr>${sec.table[0].map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${sec.table.slice(1).map(r=>`<tr class="${r[1]==='CREUS'?'me':''}">${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:''}
     ${sec.html||''}
+    ${sec.book?`<div class="vwrap">${viewer(p.media.find(m=>m.id===sec.book))}</div>`:''}
     ${sec.swatches?`<div class="sw" style="--n:${sec.swatches.length}">${sec.swatches.map(([n,h])=>`<div><i style="background:${h}"></i><b>${esc(n)}</b><span>${h}</span></div>`).join('')}</div>`:''}
     ${(sec.rows||[sec.imgs]).map(r=>rowImgs(r,sec.strip)).join('<div style="height:24px"></div>')}</section>`).join('')}
   <section class="pad"><div class="grid"><div class="label">크레딧</div><div class="body">${dl(p.credit)}</div></div>
