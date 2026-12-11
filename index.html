@@ -142,7 +142,7 @@ p{margin:0 0 1em;max-width:36em}
 .pk-lane>div{display:flex;align-items:flex-start;gap:10px;overflow-x:auto;padding-bottom:6px}.pk-lane figure{margin:0;flex:none;width:92px}.pk-lane img{display:block;width:92px;aspect-ratio:720/1561;object-fit:cover;object-position:top;border-radius:10px}
 .pk-lane figcaption{font-size:11px;color:var(--dim);margin-top:6px;line-height:1.35}.pk-ar{font-style:normal;color:var(--dim);align-self:center;margin-top:-20px}
 @media(max-width:760px){.pk-ia{grid-template-columns:1fr 1fr}.pk-lane{grid-template-columns:1fr}}
-.pk-proto{margin:0 0 24px}.pk-proto a{display:inline-block;border:1px solid var(--ink);border-radius:99px;padding:8px 18px;font-size:14px}
+.pk-proto{margin:0 0 24px}.tblwrap+.pk-proto{margin-top:24px}.pk-proto a{display:inline-block;border:1px solid var(--ink);border-radius:99px;padding:8px 18px;font-size:14px}
 .by{font-size:12px;color:var(--dim);margin:8px 0 0}
 .simplehero .body{grid-column:3 / 8}.simplehero .side{grid-column:8 / -1}@media(max-width:760px){.simplehero .body,.simplehero .side{grid-column:1 / -1}}
 .simplehero .side .caseimg{display:block;width:100%}.simplehero .side img{width:100%}.lead{margin-bottom:18px}.simplehero dl{margin-top:28px}
@@ -622,7 +622,8 @@ const PROJECTS=[{
      book:'fungibook', imgs:[]},
     {label:'확장', title:'책 밖으로 번진 곰팡이',
      text:['같은 그래픽 소스를 웹사이트, 포스터, 굿즈, 전시 공간으로 넓혔다.'],
-     table:[['결과물','내용','담당'],['웹사이트','팀원들의 곰팡이 중 7개를 3D로 만들어 ‘곰팡이 숲’을 짓고, 360° 파노라마와 BGM으로 둘러볼 수 있게 했다','윤지예'],['포스터','A1. 서로의 작업이 감염 · 확장 · 혼합되는 순간을 한 화면에 모았다','천지연'],['굿즈','에폭시 원형 스티커, 핀배지, 스티커. 전시 공간 곳곳과 페트리디시에 놓았다','천지연'],['전시 공간','인조 이끼, 우레탄 폼, 페트리디시로 곰팡이의 서식지를 만들어 질감과 번짐을 직접 느끼게 했다','팀']], imgs:[]}
+     table:[['결과물','내용','담당'],['웹사이트','팀원들의 곰팡이 중 7개를 3D로 만들어 ‘곰팡이 숲’을 짓고, 360° 파노라마와 BGM으로 둘러볼 수 있게 했다','윤지예'],['포스터','A1. 서로의 작업이 감염 · 확장 · 혼합되는 순간을 한 화면에 모았다','천지연'],['굿즈','에폭시 원형 스티커, 핀배지, 스티커. 전시 공간 곳곳과 페트리디시에 놓았다','천지연'],['전시 공간','인조 이끼, 우레탄 폼, 페트리디시로 곰팡이의 서식지를 만들어 질감과 번짐을 직접 느끼게 했다','팀']],
+     html:'<p class="pk-proto"><a href="https://yoonj1yae.github.io/gompangii-website/" target="_blank" rel="noopener">곰팡이 숲 웹사이트 ↗</a></p>', imgs:[]}
   ],
   credit:[['편집','이유빈 · 이채민'],['디자인','이유빈 · 이채민 · 윤지예 · 천지연'],['웹사이트','윤지예'],['굿즈 · 포스터','천지연']]
 }];
