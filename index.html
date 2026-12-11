@@ -63,6 +63,10 @@ section{padding-top:clamp(56px,10vh,120px);padding-bottom:clamp(56px,10vh,120px)
 .side{grid-column:10 / -1}
 .wide{grid-column:4 / -1}
 @media(max-width:760px){.label,.body,.side,.wide{grid-column:1 / -1}}
+/* 글줄: 한글은 어절 단위로만 줄바꿈, 제목은 줄 길이를 고르게, 본문은 마지막 줄 외톨이 방지 */
+body{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
+h1,h2,h3,h4,.big,.facts b,.lead,figcaption,.dg-big{text-wrap:balance}
+p,li,td,th,dd,.facts p,.facts small{text-wrap:pretty}
 p{margin:0 0 1em;max-width:36em}
 
 /* Work 목록 (메인) */
@@ -409,7 +413,7 @@ const PROJECTS=[{
      이미지는 기존 PDF 포트폴리오 화면에서 잘라 씀(2026.12.08). 원본 받으면 img/mist/ 파일만 교체 */
   id:'mist', no:'02', title:'살의 안개', en:'Mist of the Flesh', year:'2026', field:'포스터 · 전시 그래픽 · 명함', tags:['그래픽'], type:'simple', thumb:null,
   hero:{src:'img/mist/poster.webp', ratio:'642/908', alt:'살의 안개 포스터'},
-  lead:'그림 위를 떠도는 안개처럼, 손으로 쓴 제목이 화면을 흐릿하게 덮는다.',
+  lead:'그림 위를 떠도는 안개처럼,|손으로 쓴 제목이 화면을 흐릿하게 덮는다.',
   intro:['작가 황 호의 개인전 〈살의 안개〉의 포스터, 배너, 엽서, 작가 명함을 디자인했다.'],
   info:[['클라이언트','황 호 / Combine Works Art Space'],['기간','2026.08'],['범위','포스터, 배너 2종, 엽서, 작가 명함'],['전시','2026.08.12 – 08.29, Combine Works Gallery'],['프로그램','InDesign, Photoshop']],
   sections:[
@@ -432,7 +436,7 @@ const PROJECTS=[{
   /* Pickle! — 화면은 흐름별로 골라 넣음. src:null 인 자리는 '이미지 대기'. 피그마에서 화면 PNG로 내보내 img/pickle/ 에 넣고 경로만 채우면 됨 */
   id:'pickle', no:'03', sides:SIDES_PICKLE, title:'Pickle!', year:'2025', field:'브랜딩 · 앱 디자인 (팀)', tags:['브랜딩','UX/UI'], type:'simple', thumb:null, bracket:'none',
   hero:{src:'img/pickle/hero.webp', ratio:'1920/1080', alt:'Pickle! 표지'},
-  lead:'‘선택과부하’를 해결하는 초개인화 일정 네비게이팅 앱.',
+  lead:'‘선택과부하’를 해결하는|초개인화 일정 네비게이팅 앱.',
   intro:['이름은 Pick(고르다)과 Schedule(일정)을 합쳤다. AI가 하루에 어울리는 일정을 제안하면, 사용자는 마음에 드는 것을 고르기만 한다.','AI 기반 개인화가 강조될수록 선택지는 오히려 늘어나고, 사람들은 과도한 선택 앞에서 결정을 미룬다. Pickle은 사용자 데이터를 학습해 정제된 정보와 일정을 먼저 제안하는 초개인화 일정 네비게이터다.'],
   info:[['참여','3인 팀 프로젝트'],['기획 60%','문제 정의 · 서비스 기획 · 유저 플로우 설계'],['UI 100%','온보딩 · 캘린더 · 알림 · AI 대화 · 설정'],['Proto 100%','Figma 인터랙션 설계 및 프로토타입 전체'],['수업','시각디자인워크숍 Ⅰ · 주제 ‘5차 산업혁명 시대에 필요한 시각디자인’'],['기간','2025.06 (1차 · 2차 디자인 → 6.20 최종 발표)'],['분류','브랜딩 · 앱 디자인'],['프로그램','Illustrator, Figma']],
   sections:[
@@ -571,7 +575,7 @@ const PROJECTS=[{
 },{
   id:'goyang', no:'05', title:'고양이 담벼락체', year:'2025', field:'한글 디스플레이 서체', tags:['타이포그래피'], type:'simple', thumb:null, bracket:'none',
   hero:{src:'img/goyang/hero.webp', ratio:'1/1', alt:'고양이 담벼락체로 쓴 고양이 담벼락'},
-  lead:'담벼락 위에서 당당히 쉬는 고양이에서 출발해, 두껍고 안정적인 한글 디스플레이 서체를 만들었다.',
+  lead:'담벼락 위에서 당당히 쉬는 고양이에서 출발해,|두껍고 안정적인 한글 디스플레이 서체를 만들었다.',
   intro:['이 페이지의 글자 견본은 이미지가 아니라 실제 서체로 조판했다.'],
   info:[['분류','한글 디스플레이 서체'],['글자 수','한글 64자 (문장 기준)'],['기간','2025.04 – 06'],['프로그램','Glyphs']],
   sections:[
@@ -695,7 +699,7 @@ function projectSimple(p){
     <h1 class="big">${p.bracket==='none'?esc(p.title):`〈${esc(p.title)}〉`}</h1>${p.en?`<p class="dim">${esc(p.en)}</p>`:''}
   </section>
   <section class="pad"><div class="grid simplehero"><div class="label">개요</div>
-    <div class="body">${p.lead?`<p class="big lead">${esc(p.lead)}</p>`:''}${p.intro.map(t=>`<p>${esc(t)}</p>`).join('')}${dl(p.info)}</div>
+    <div class="body">${p.lead?`<p class="big lead">${esc(p.lead).split('|').join('<br>')}</p>`:''}${p.intro.map(t=>`<p>${esc(t)}</p>`).join('')}${dl(p.info)}</div>
     <div class="side">${p.hero.src?`<button class="zoomable caseimg" type="button" data-lb='${esc(JSON.stringify([[p.hero.src]]))}' aria-label="${esc(p.hero.alt)} 크게 보기"><img src="${esc(p.hero.src)}" alt="${esc(p.hero.alt)}" style="aspect-ratio:${p.hero.ratio}"></button>`:slot({ratio:p.hero.ratio,label:p.hero.alt})}</div></div></section>
   ${p.sections.map(sec=>`<section class="pad"${sec.title?'':' style="padding-top:0"'}>${sec.title?`<div class="grid" style="margin-bottom:32px"><div class="label">${esc(sec.label)}</div>
     <div class="body"><h2 class="big">${esc(sec.title)}</h2>${sec.by?`<p class="by">${esc(sec.by)}</p>`:''}${sec.text.map(t=>`<p style="white-space:pre-line">${esc(t)}</p>`).join('')}</div>${(p.sides||{})[sec.label]?`<div class="side sside">${p.sides[sec.label]}</div>`:''}</div>`:''}
