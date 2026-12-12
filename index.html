@@ -74,6 +74,11 @@ p{margin:0 0 1em;max-width:36em}
 /* 커서 표정: 클릭(탭)할 때마다 143개 중 다른 표정으로 바뀐다 */
 .cur{position:fixed;left:0;top:0;pointer-events:none;z-index:30;font-size:14px;white-space:nowrap;color:var(--ink);transform:translate(-100px,-100px);transition:opacity .2s}
 @media(hover:none){.cur{display:none}}
+.lgm{position:relative;display:block;width:100%;isolation:isolate}
+.lgm img{background:none !important;position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:plus-lighter;opacity:.1;transition:opacity .45s ease-out}
+.lgm img.l3{opacity:0;transition-duration:.7s}
+.lgm.on img{opacity:1}.lgm.on .l1{transition-delay:.55s}.lgm.on .l2{transition-delay:1.1s}.lgm.on .l3{transition-delay:1.75s}
+@media(prefers-reduced-motion:reduce){.lgm img{opacity:1 !important;transition:none !important}}
 @media(prefers-reduced-motion:reduce){body,header{transition:none}}
 .index{width:100%;border-collapse:collapse}
 .index th{font-weight:var(--w);color:var(--dim);text-align:left;padding:0 12px 12px 0}
@@ -437,7 +442,7 @@ const PROJECTS=[{
   credit:[['디자인 · 명함 문구','이채민'],['작품 · 영문 레터링 · 서명','황 호']]
 },{
   id:'creus', no:'03', sides:SIDES_CREUS, title:'CREUS', en:'AI Content OS', year:'2026', field:'브랜딩 · 아이덴티티 시스템', tags:['브랜딩'], type:'simple', thumb:null, bracket:'none',
-  hero:{src:'img/creus/logo-dark-glow.webp', ratio:'1600/515', alt:'CREUS 로고'},
+  hero:{src:'img/creus/logo-dark-glow.webp', ratio:'1600/515', alt:'CREUS 로고', anim:['img/creus/anim-wait.webp','img/creus/anim-ready.webp','img/creus/anim-go.webp','img/creus/anim-word.webp']},
   lead:'우리의 맥락이 함께하는 신호가 될 때.',
   intro:['CREUS는 브랜드의 맥락을 설계하고, AI로 콘텐츠를 만들고, 실제 채널로 실행하는 AI Content OS다. 프롬랩스가 따로 운영하던 Promptly Studio(SaaS 플랫폼)와 STUDIOKANG(콘텐츠 제작 서비스)를 하나로 묶는 고객 대면 브랜드로, 맥락 설계부터 제작과 실행까지 잇는 크리에이티브 운영체제의 브랜드 아이덴티티를 설계했다.', '디자인실무프로젝트 캡스톤으로, 실제 기업인 프롬랩스를 클라이언트로 두고 진행했고, 클라이언트 대상 최종 발표까지 했다.'],
   info:[['클라이언트','프롬랩스 (실제 기업) · 최종 발표'],['수업','디자인실무프로젝트 캡스톤'],['참여','리서치 팀 작업 · 브랜딩 디자인 개인 작업'],['기간','2026.04 – 06'],['범위','로고, 컬러, 타이포그래피, 적용'],['프로그램','Illustrator, Figma']],
@@ -735,7 +740,7 @@ function projectSimple(p){
   </section>
   <section class="pad"><div class="grid simplehero"><div class="label">개요</div>
     <div class="body">${p.lead?`<p class="big lead">${esc(p.lead).split('|').join('<br>')}</p>`:''}${p.intro.map(t=>`<p>${esc(t)}</p>`).join('')}${dl(p.info)}</div>
-    <div class="side">${p.hero.src?`<button class="zoomable caseimg" type="button" data-lb='${esc(JSON.stringify([[p.hero.src]]))}' aria-label="${esc(p.hero.alt)} 크게 보기"><img src="${esc(p.hero.src)}" alt="${esc(p.hero.alt)}" style="aspect-ratio:${p.hero.ratio}"></button>`:slot({ratio:p.hero.ratio,label:p.hero.alt})}</div></div></section>
+    <div class="side">${p.hero.src?`<button class="zoomable caseimg" type="button" data-lb='${esc(JSON.stringify([[p.hero.src]]))}' aria-label="${esc(p.hero.alt)} 크게 보기">${p.hero.anim?`<span class="lgm" role="img" aria-label="${esc(p.hero.alt)}" style="aspect-ratio:${p.hero.ratio}">${p.hero.anim.map((f,i)=>`<img src="${esc(f)}" alt="" class="l${i}">`).join('')}</span>`:`<img src="${esc(p.hero.src)}" alt="${esc(p.hero.alt)}" style="aspect-ratio:${p.hero.ratio}">`}</button>`:slot({ratio:p.hero.ratio,label:p.hero.alt})}</div></div></section>
   ${p.sections.map(sec=>`<section class="pad"${sec.title?'':' style="padding-top:0"'}>${sec.title?`<div class="grid" style="margin-bottom:32px"><div class="label">${esc(sec.label)}</div>
     <div class="body"><h2 class="big">${esc(sec.title)}</h2>${sec.by?`<p class="by">${esc(sec.by)}</p>`:''}${sec.text.map(t=>`<p style="white-space:pre-line">${esc(t)}</p>`).join('')}</div>${(p.sides||{})[sec.label]?`<div class="side sside">${p.sides[sec.label]}</div>`:''}</div>`:''}
     ${sec.facts?`<div class="facts">${sec.facts.map(([t,b,d,src])=>`<div><span>${esc(t)}</span><b>${esc(b)}</b>${d?`<p>${esc(d)}</p>`:''}${src?`<small>출처 · ${esc(src)}</small>`:''}</div>`).join('')}</div>`:''}
@@ -774,6 +779,8 @@ function route(){
   const p=PROJECTS.find(x=>x.id===h);
   const view=p?'project':(h==='about'||h==='contact')?h:'work';
   app.innerHTML=p?(p.type==='simple'?projectSimple(p):project(p)):view==='about'?about():view==='contact'?contact():home();
+  app.querySelectorAll('.lgm').forEach(el=>{const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();requestAnimationFrame(()=>el.classList.add('on'))}},{threshold:.5});io.observe(el);
+    el.parentElement.addEventListener('mouseenter',()=>{if(!el.classList.contains('on'))return;el.classList.remove('on');void el.offsetWidth;el.classList.add('on')})});
   if(p)initViewers(p);
   const [theme]=THEME[view];document.body.dataset.theme=theme;document.body.dataset.view=view;curView=view;setFace();
   document.querySelectorAll('nav a[data-v]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===(p?'work':view)));
